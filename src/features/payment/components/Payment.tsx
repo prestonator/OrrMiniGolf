@@ -108,7 +108,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
   };
 
   return (
-    <PaymentLayout isProcessing={mode === "visit" ? false : isProcessing}>
+    <PaymentLayout isProcessing={false}>
       {mode === "visit" ? (
         <VisitCheckout
           alias={session?.alias}
@@ -124,6 +124,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
           isProcessing={isProcessing}
           onSimulatePayment={handleSimulatePayment}
           onCancel={handleCancel}
+          onCancelPayment={handleCancelPayment}
         />
       )}
     </PaymentLayout>
