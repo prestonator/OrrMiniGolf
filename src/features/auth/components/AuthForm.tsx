@@ -4,19 +4,20 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../../../utils/supabase";
 import { getMapState } from "../../map/api/useMapState";
 import { useKioskStore } from "../../../store/useKioskStore";
-import { Tent, ChevronLeft, UserPlus, Users, Phone } from "lucide-react";
+import { Tent, ChevronLeft, UserPlus, Users, Phone, Mail } from "lucide-react";
 
 export function AuthForm() {
   const [view, setView] = useState<"home" | "signin" | "signup">("home");
   const [firstName, setFirstName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
   const [welcomeMessage, setWelcomeMessage] = useState<string | null>(null);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
 
   const navigate = useNavigate();
-  const setSession = useKioskStore((state: any) => state.setSession);
+  const setSession = useKioskStore((state) => state.setSession);
 
   const signInMutation = useMutation({
     mutationFn: async ({ phone }: { phone: string }) => {
@@ -31,10 +32,25 @@ export function AuthForm() {
     onSuccess: async (data) => {
       const pioneerId = data.user.id;
       const alias = data.user.first_name;
+      let userEmail: string | null = data.user.email ?? null;
+
+      if (!userEmail) {
+        try {
+          const { data: profileData } = await supabase
+            .from("profiles")
+            .select("email")
+            .eq("id", pioneerId)
+            .maybeSingle();
+          userEmail = profileData?.email ?? null;
+        } catch {
+          // Graceful fallback if email column is not yet available
+        }
+      }
 
       setSession({
         pioneerId,
         alias,
+        email: userEmail,
       });
 
       setWelcomeMessage(`Welcome back, ${alias}!`);
@@ -62,23 +78,54 @@ export function AuthForm() {
     mutationFn: async ({
       firstName,
       phone,
+      email,
     }: {
       firstName: string;
       phone: string;
+      email: string;
     }) => {
       const { data, error } = await supabase.rpc("register_with_phone", {
         p_first_name: firstName,
         p_phone: phone,
+        p_email: email,
       });
+
+      if (error?.code === "PGRST202") {
+        const fallbackResult = await supabase.rpc("register_with_phone", {
+          p_first_name: firstName,
+          p_phone: phone,
+        });
+        if (fallbackResult.error) throw fallbackResult.error;
+        if (!fallbackResult.data || !fallbackResult.data.success) {
+          throw new Error(
+            fallbackResult.data?.error || "Failed to register",
+          );
+        }
+
+        if (fallbackResult.data.user?.id) {
+          try {
+            await supabase
+              .from("profiles")
+              .update({ email })
+              .eq("id", fallbackResult.data.user.id);
+          } catch {
+            // Ignore gracefully if column or RLS policy is not updated yet
+          }
+        }
+
+        return fallbackResult.data;
+      }
+
       if (error) throw error;
       if (!data || !data.success)
         throw new Error(data?.error || "Failed to register");
       return data;
     },
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
       setSession({
         pioneerId: data.user.id,
         alias: data.user.first_name,
+        email: data.user.email ?? variables.email,
       });
       navigate("/map");
     },
@@ -106,7 +153,10 @@ export function AuthForm() {
 
   const handleSignUpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firstName.trim()) {
+    const trimmedName = firstName.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName) {
       setLocalError("We need a name for the deed!");
       return;
     }
@@ -114,15 +164,28 @@ export function AuthForm() {
       setLocalError("Please enter your phone number");
       return;
     }
+    if (!trimmedEmail) {
+      setLocalError("Please enter your email address");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setLocalError("Please enter a valid email address");
+      return;
+    }
 
     setLocalError(null);
-    signUpMutation.mutate({ firstName: firstName.trim(), phone: phone.replace(/\D/g, "") });
+    signUpMutation.mutate({
+      firstName: trimmedName,
+      phone: phone.replace(/\D/g, ""),
+      email: trimmedEmail,
+    });
   };
 
   const resetToHome = () => {
     setView("home");
     setFirstName("");
     setPhone("");
+    setEmail("");
     setLocalError(null);
     setWelcomeMessage(null);
     setAgreedToTerms(false);
@@ -268,8 +331,8 @@ export function AuthForm() {
             </p>
           </div>
 
-          <form onSubmit={handleSignUpSubmit} className="space-y-5">
-            <div className="space-y-1 mb-4 text-left">
+          <form onSubmit={handleSignUpSubmit} className="space-y-4">
+            <div className="space-y-1 text-left">
               <label className="block text-dark-blue font-sans font-bold uppercase tracking-widest text-xs">
                 First Name
               </label>
@@ -309,6 +372,34 @@ export function AuthForm() {
               </div>
             </div>
 
+            <div className="space-y-1 text-left">
+              <label className="block text-dark-blue font-sans font-bold uppercase tracking-widest text-xs">
+                Email Address
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail size={18} className="text-dark-blue/50" />
+                </div>
+                <input
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setLocalError(null);
+                  }}
+                  disabled={isSubmitting}
+                  className="w-full pl-10 p-3 bg-white/50 border border-dark-blue/30 rounded text-dark-blue font-serif text-lg focus:outline-none focus:border-light-blue focus:ring-1 focus:ring-light-blue"
+                  placeholder="e.g. wyatt@example.com"
+                />
+              </div>
+              <p className="text-xs text-dark-blue/70 leading-snug pt-0.5">
+                For tournament updates &amp; automatic Homestead Deed delivery.
+                You&apos;ll sign in using your phone number.
+              </p>
+            </div>
+
             {displayError && (
               <p className="text-center text-red font-bold text-sm bg-red/10 py-2 border border-red/30 rounded">
                 {displayError}
@@ -330,7 +421,7 @@ export function AuthForm() {
 
             <button
               type="submit"
-              disabled={isSubmitting || !firstName.trim() || !phone.trim() || !agreedToTerms}
+              disabled={isSubmitting || !firstName.trim() || !phone.trim() || !email.trim() || !agreedToTerms}
               className="w-full py-4 mt-2 bg-red text-cream disabled:bg-dark-blue/40 hover:bg-red/90 transition-colors rounded shadow-lg shadow-red/30 tracking-wide uppercase font-bold text-lg"
             >
               {isSubmitting ? "Registering..." : "Register & Play"}

@@ -12,7 +12,7 @@ export async function getUserTier(userId: string) {
 }
 
 export function useGameState() {
-  const session = useKioskStore((state: any) => state.session);
+  const session = useKioskStore((state) => state.session);
   const [currentStage, setCurrentStage] = useState(1);
   const [loading, setLoading] = useState(true);
   const totalStages = 26;

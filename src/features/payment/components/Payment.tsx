@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useKioskStore } from "../../../store/useKioskStore";
 import { PaymentLayout } from "../Payment/PaymentLayout";
@@ -17,6 +17,9 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
   const [receiptCode, setReceiptCode] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState(false);
 
+  const paymentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const paymentCancelledRef = useRef(false);
+
   const navigate = useNavigate();
   const session = useKioskStore((state) => state.session);
   const setTimerPaused = useKioskStore((state) => state.setTimerPaused);
@@ -27,6 +30,16 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
   }, [setTimerPaused]);
 
   useEffect(() => {
+    return () => {
+      paymentCancelledRef.current = true;
+      if (paymentTimerRef.current) {
+        clearTimeout(paymentTimerRef.current);
+        paymentTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     if (mode === "visit" && !session?.pioneerId) {
       navigate("/");
     }
@@ -35,8 +48,15 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
   const { mutateAsync: purchaseRounds } = usePurchaseRounds();
 
   const handleSimulatePayment = (quantity: number) => {
+    if (paymentTimerRef.current) {
+      clearTimeout(paymentTimerRef.current);
+      paymentTimerRef.current = null;
+    }
+    paymentCancelledRef.current = false;
     setIsProcessing(true);
-    setTimeout(async () => {
+    paymentTimerRef.current = setTimeout(async () => {
+      paymentTimerRef.current = null;
+      if (paymentCancelledRef.current) return;
       if (mode === "visit" && session?.pioneerId) {
         try {
           await purchaseRounds({ userId: session.pioneerId, quantity });
@@ -44,6 +64,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
           console.error("Failed to purchase rounds", error);
         }
       }
+      if (paymentCancelledRef.current) return;
       setIsProcessing(false);
       handleSuccess();
     }, 1500);
@@ -68,18 +89,33 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     }
   }, [mode, paymentStatus, navigate]);
 
+  const handleCancelPayment = () => {
+    paymentCancelledRef.current = true;
+    if (paymentTimerRef.current) {
+      clearTimeout(paymentTimerRef.current);
+      paymentTimerRef.current = null;
+    }
+    setIsProcessing(false);
+  };
+
   const handleCancel = () => {
+    paymentCancelledRef.current = true;
+    if (paymentTimerRef.current) {
+      clearTimeout(paymentTimerRef.current);
+      paymentTimerRef.current = null;
+    }
     navigate("/");
   };
 
   return (
-    <PaymentLayout isProcessing={isProcessing}>
+    <PaymentLayout isProcessing={mode === "visit" ? false : isProcessing}>
       {mode === "visit" ? (
         <VisitCheckout
           alias={session?.alias}
           isProcessing={isProcessing}
           onSimulatePayment={handleSimulatePayment}
           onCancel={handleCancel}
+          onCancelPayment={handleCancelPayment}
         />
       ) : (
         <QuickRoundCheckout

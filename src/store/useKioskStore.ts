@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 
-interface UserSession {
+export interface UserSession {
   pioneerId: string
   alias: string
+  email?: string | null
 }
 
 interface KioskState {
