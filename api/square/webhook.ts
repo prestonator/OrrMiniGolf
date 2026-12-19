@@ -1,5 +1,5 @@
-import { verifySquareWebhookSignature } from '../_lib/square';
-import { supabaseAdmin } from '../_lib/supabase-admin';
+import { verifySquareWebhookSignature } from '../_lib/square.js';
+import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 interface SquareWebhookEvent {
   event_id?: string;

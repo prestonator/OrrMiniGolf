@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { getSquareClient, serializeSquareObject } from '../_lib/square';
-import { supabaseAdmin } from '../_lib/supabase-admin';
+import { getSquareClient, serializeSquareObject } from '../_lib/square.js';
+import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

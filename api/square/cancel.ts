@@ -1,5 +1,5 @@
-import { getSquareClient, serializeSquareObject } from '../_lib/square';
-import { supabaseAdmin } from '../_lib/supabase-admin';
+import { getSquareClient, serializeSquareObject } from '../_lib/square.js';
+import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 export async function POST(request: Request): Promise<Response> {
   let body: Record<string, unknown>;

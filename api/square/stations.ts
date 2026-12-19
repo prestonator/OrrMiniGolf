@@ -1,5 +1,5 @@
-import { getSquareEnvironment } from '../_lib/square';
-import { supabaseAdmin } from '../_lib/supabase-admin';
+import { getSquareEnvironment } from '../_lib/square.js';
+import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 export async function GET(_request: Request): Promise<Response> {
   try {

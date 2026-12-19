@@ -4,8 +4,8 @@ import {
   getSquareClient,
   getSquareEnvironment,
   serializeSquareObject,
-} from '../_lib/square';
-import { supabaseAdmin } from '../_lib/supabase-admin';
+} from '../_lib/square.js';
+import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 const PLACEHOLDER_LOCATION_ID = 'REPLACE_WITH_YOUR_SANDBOX_LOCATION_ID';
 const ALLOWED_SANDBOX_DEVICE_IDS: ReadonlySet<string> = new Set(
