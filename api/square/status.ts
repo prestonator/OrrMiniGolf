@@ -1,0 +1,175 @@
+import { getSquareClient, serializeSquareObject } from '../_lib/square';
+import { supabaseAdmin } from '../_lib/supabase-admin';
+
+const FALLBACK_POLL_DELAY_MS = 8000;
+
+export async function GET(request: Request): Promise<Response> {
+  const checkoutId = new URL(request.url).searchParams.get('checkoutId')?.trim();
+
+  if (!checkoutId) {
+    return Response.json(
+      { error: 'Missing required checkoutId query parameter.' },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const { data: payment, error: fetchError } = await supabaseAdmin
+      .from('kiosk_payments')
+      .select(
+        'id, profile_id, status, cancel_reason, amount_cents, rounds_purchased, credited_to_homestead, created_at',
+      )
+      .eq('square_checkout_id', checkoutId)
+      .maybeSingle();
+
+    if (fetchError) {
+      console.error('Failed to look up kiosk payment:', fetchError);
+      return Response.json({ error: 'Failed to look up payment.' }, { status: 500 });
+    }
+
+    if (!payment) {
+      return Response.json({ error: 'Payment not found.' }, { status: 404 });
+    }
+
+    let status: string = payment.status;
+    let cancelReason: string | null = payment.cancel_reason ?? null;
+    let creditedToHomestead: boolean = Boolean(payment.credited_to_homestead);
+
+    const createdAtMs = Date.parse(payment.created_at);
+    const shouldPollSquare =
+      (status === 'PENDING' || status === 'IN_PROGRESS') &&
+      Number.isFinite(createdAtMs) &&
+      Date.now() - createdAtMs > FALLBACK_POLL_DELAY_MS;
+
+    if (shouldPollSquare) {
+      try {
+        const client = getSquareClient();
+        const remote = await client.terminal.checkouts.get({ checkoutId });
+        const checkout = remote.checkout;
+
+        if (checkout?.status === 'COMPLETED') {
+          const { error: rpcError } = await supabaseAdmin.rpc(
+            'complete_kiosk_payment',
+            {
+              p_square_checkout_id: checkoutId,
+              p_square_payment_id: checkout.paymentIds?.[0] ?? null,
+              p_raw_webhook: serializeSquareObject(checkout),
+            },
+          );
+
+          if (rpcError) {
+            console.error('complete_kiosk_payment RPC failed during status poll:', rpcError);
+          }
+
+          const { data: refreshed, error: refreshError } = await supabaseAdmin
+            .from('kiosk_payments')
+            .select('status, cancel_reason, credited_to_homestead')
+            .eq('square_checkout_id', checkoutId)
+            .maybeSingle();
+
+          if (!refreshError && refreshed) {
+            status = refreshed.status;
+            cancelReason = refreshed.cancel_reason ?? null;
+            creditedToHomestead = Boolean(refreshed.credited_to_homestead);
+          } else {
+            status = 'COMPLETED';
+            cancelReason = checkout.cancelReason ?? null;
+          }
+        } else if (
+          checkout?.status &&
+          (checkout.status === 'CANCELED' ||
+            checkout.status === 'IN_PROGRESS' ||
+            checkout.status !== status)
+        ) {
+          const nextCancelReason = checkout.cancelReason ?? null;
+          const { error: updateError } = await supabaseAdmin
+            .from('kiosk_payments')
+            .update({
+              status: checkout.status,
+              cancel_reason: nextCancelReason,
+              raw_last_webhook: serializeSquareObject(checkout),
+              updated_at: new Date().toISOString(),
+            })
+            .eq('square_checkout_id', checkoutId);
+
+          if (updateError) {
+            console.error('Failed to sync polled checkout status:', updateError);
+          }
+
+          status = checkout.status;
+          cancelReason = nextCancelReason;
+        }
+      } catch (pollErr) {
+        console.warn('Fallback Square checkout poll failed:', pollErr);
+      }
+    }
+
+    let totalVisits: number | undefined;
+    let hasPlot: boolean | undefined;
+    let unclaimedVisitId: string | null | undefined;
+
+    if (status === 'COMPLETED') {
+      const { count, error: countError } = await supabaseAdmin
+        .from('visits')
+        .select('*', { count: 'exact', head: true })
+        .eq('user_id', payment.profile_id);
+
+      if (countError) {
+        console.error('Failed to count visits:', countError);
+      } else {
+        totalVisits = count ?? 0;
+      }
+
+      const { data: plots, error: plotError } = await supabaseAdmin
+        .from('plots')
+        .select('id')
+        .eq('owner_id', payment.profile_id)
+        .limit(1);
+
+      if (plotError) {
+        console.error('Failed to check plots:', plotError);
+      } else {
+        hasPlot = Boolean(plots && plots.length > 0);
+      }
+
+      if (hasPlot === false) {
+        const { data: unclaimedVisit, error: unclaimedError } = await supabaseAdmin
+          .from('visits')
+          .select('id')
+          .eq('user_id', payment.profile_id)
+          .eq('plot_claimed', false)
+          .order('visit_date', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (unclaimedError) {
+          console.error('Failed to look up unclaimed visit:', unclaimedError);
+        } else {
+          unclaimedVisitId = unclaimedVisit?.id ?? null;
+        }
+      } else if (hasPlot === true) {
+        unclaimedVisitId = null;
+      }
+    }
+
+    return Response.json(
+      {
+        checkoutId,
+        paymentId: payment.id,
+        status,
+        cancelReason,
+        amountCents: payment.amount_cents,
+        roundsPurchased: payment.rounds_purchased,
+        creditedToHomestead,
+        ...(status === 'COMPLETED'
+          ? { totalVisits, hasPlot, unclaimedVisitId }
+          : {}),
+      },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.error('Error in GET /api/square/status:', err);
+    const message = err instanceof Error ? err.message : 'Unexpected server error.';
+    return Response.json({ error: message }, { status: 500 });
+  }
+}

@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { useKioskStore } from "../../../store/useKioskStore";
+import { useSquareCheckout } from "../../../hooks/useSquareCheckout";
 import { PaymentLayout } from "../Payment/PaymentLayout";
 import { VisitCheckout } from "../Payment/VisitCheckout";
 import { QuickRoundCheckout } from "../Payment/QuickRoundCheckout";
-import { usePurchaseRounds } from "../api/usePurchaseRounds";
 
 export interface PaymentProps {
   mode?: "quick-round" | "visit";
@@ -19,10 +20,25 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
 
   const paymentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const paymentCancelledRef = useRef(false);
+  const invalidatedCheckoutRef = useRef<string | null>(null);
 
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const session = useKioskStore((state) => state.session);
   const setTimerPaused = useKioskStore((state) => state.setTimerPaused);
+
+  const {
+    startCheckout,
+    cancelCheckout,
+    resetCheckout,
+    status: checkoutStatus,
+    errorMessage,
+    checkoutId,
+    totalVisits,
+    unclaimedVisitId,
+    hasPlot,
+    unitPriceCents,
+  } = useSquareCheckout();
 
   useEffect(() => {
     setTimerPaused(true);
@@ -45,39 +61,52 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     }
   }, [mode, session, navigate]);
 
-  const { mutateAsync: purchaseRounds } = usePurchaseRounds();
+  // For visit mode, invalidate cached homestead/map queries and navigate once Square confirms payment.
+  useEffect(() => {
+    if (mode !== "visit" || checkoutStatus !== "completed") {
+      return;
+    }
 
-  const handleSimulatePayment = (quantity: number) => {
+    const key = checkoutId ?? "completed";
+    if (invalidatedCheckoutRef.current !== key) {
+      invalidatedCheckoutRef.current = key;
+      void queryClient.invalidateQueries({ queryKey: ["mapState"] });
+      void queryClient.invalidateQueries({ queryKey: ["gameState"] });
+    }
+
+    const destination =
+      hasPlot === false || !!unclaimedVisitId ? "/map" : "/game";
+    const timer = setTimeout(() => {
+      navigate(destination);
+    }, 1800);
+
+    return () => clearTimeout(timer);
+  }, [
+    mode,
+    checkoutStatus,
+    checkoutId,
+    hasPlot,
+    unclaimedVisitId,
+    queryClient,
+    navigate,
+  ]);
+
+  // Quick-round simulated receipt flow (keeps QuickRoundCheckout functional without touching it).
+  const handleSimulateQuickRoundPayment = (_quantity: number) => {
     if (paymentTimerRef.current) {
       clearTimeout(paymentTimerRef.current);
       paymentTimerRef.current = null;
     }
     paymentCancelledRef.current = false;
     setIsProcessing(true);
-    paymentTimerRef.current = setTimeout(async () => {
+    paymentTimerRef.current = setTimeout(() => {
       paymentTimerRef.current = null;
       if (paymentCancelledRef.current) return;
-      if (mode === "visit" && session?.pioneerId) {
-        try {
-          await purchaseRounds({ userId: session.pioneerId, quantity });
-        } catch (error) {
-          console.error("Failed to purchase rounds", error);
-        }
-      }
-      if (paymentCancelledRef.current) return;
       setIsProcessing(false);
-      handleSuccess();
-    }, 1500);
-  };
-
-  const handleSuccess = () => {
-    if (mode === "visit") {
-      navigate("/map");
-    } else {
       const code = Math.random().toString(36).substring(2, 7).toUpperCase();
       setReceiptCode(code);
       setPaymentStatus("success");
-    }
+    }, 1500);
   };
 
   useEffect(() => {
@@ -89,7 +118,15 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     }
   }, [mode, paymentStatus, navigate]);
 
-  const handleCancelPayment = () => {
+  const handleStartVisitPayment = (rounds: number) => {
+    if (!session?.pioneerId) {
+      navigate("/");
+      return;
+    }
+    void startCheckout(session.pioneerId, rounds);
+  };
+
+  const handleCancelQuickRoundPayment = () => {
     paymentCancelledRef.current = true;
     if (paymentTimerRef.current) {
       clearTimeout(paymentTimerRef.current);
@@ -98,7 +135,19 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     setIsProcessing(false);
   };
 
-  const handleCancel = () => {
+  const handleCancelVisit = () => {
+    if (
+      checkoutStatus === "creating" ||
+      checkoutStatus === "waiting_terminal"
+    ) {
+      void cancelCheckout();
+    } else {
+      resetCheckout();
+    }
+    navigate("/");
+  };
+
+  const handleCancelQuickRound = () => {
     paymentCancelledRef.current = true;
     if (paymentTimerRef.current) {
       clearTimeout(paymentTimerRef.current);
@@ -112,19 +161,25 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
       {mode === "visit" ? (
         <VisitCheckout
           alias={session?.alias}
-          isProcessing={isProcessing}
-          onSimulatePayment={handleSimulatePayment}
-          onCancel={handleCancel}
-          onCancelPayment={handleCancelPayment}
+          status={checkoutStatus}
+          unitPriceCents={unitPriceCents}
+          errorMessage={errorMessage}
+          totalVisits={totalVisits}
+          unclaimedVisitId={unclaimedVisitId}
+          hasPlot={hasPlot}
+          onStartPayment={handleStartVisitPayment}
+          onCancelPayment={() => void cancelCheckout()}
+          onReset={resetCheckout}
+          onCancel={handleCancelVisit}
         />
       ) : (
         <QuickRoundCheckout
           paymentStatus={paymentStatus}
           receiptCode={receiptCode}
           isProcessing={isProcessing}
-          onSimulatePayment={handleSimulatePayment}
-          onCancel={handleCancel}
-          onCancelPayment={handleCancelPayment}
+          onSimulatePayment={handleSimulateQuickRoundPayment}
+          onCancel={handleCancelQuickRound}
+          onCancelPayment={handleCancelQuickRoundPayment}
         />
       )}
     </PaymentLayout>
