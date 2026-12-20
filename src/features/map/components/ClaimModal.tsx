@@ -1,28 +1,25 @@
-import { useState } from "react";
+import { Home } from "lucide-react";
 import { Modal } from "../../../components/ui/Modal";
 import { Button } from "../../../components/ui/Button";
-import { getRoundPriceCents } from "../../../lib/pricing";
 import { Spinner } from "../../../components/ui/Spinner";
 
 interface ClaimModalProps {
   activePlot: number | null;
   isProcessing: boolean;
   errorMsg: string;
+  userTier?: number;
   onCancel: () => void;
-  onConfirm: (quantity: number) => void;
+  onConfirm: () => void;
 }
 
 export function ClaimModal({
   activePlot,
   isProcessing,
   errorMsg,
+  userTier,
   onCancel,
   onConfirm,
 }: ClaimModalProps) {
-  const [quantity, setQuantity] = useState(1);
-  const pricePerRound = getRoundPriceCents() / 100;
-  const total = quantity * pricePerRound;
-
   if (activePlot === null) return null;
 
   return (
@@ -37,54 +34,24 @@ export function ClaimModal({
           <h2 className="text-2xl font-bold text-dark-blue mb-3 font-serif uppercase tracking-wider">
             Confirm Claim
           </h2>
-          <p className="text-dark-blue/90 mb-4 font-medium text-base">
+          <p className="text-dark-blue/90 mb-5 font-medium text-base">
             You are about to claim{" "}
             <strong className="font-bold text-red font-serif">
               Plot #{activePlot}
             </strong>
             . <br />
-            Confirm your claim to take ownership and increase your tier.
+            Confirm your claim to stake your homestead on this plot.
           </p>
 
-          <div className="flex items-center justify-between mb-6 bg-white/30 p-3 rounded-lg border border-dark-blue/20">
-            <span className="text-dark-blue font-bold text-lg">Quantity</span>
-            <div className="flex items-center gap-2 bg-white/50 border border-dark-blue/30 rounded p-1">
-              <button
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                disabled={quantity <= 1 || isProcessing}
-                className="w-8 h-8 flex items-center justify-center text-xl font-bold text-dark-blue bg-white rounded shadow-sm hover:bg-gray-50 disabled:opacity-50"
-              >
-                -
-              </button>
-              <input
-                type="number"
-                min="1"
-                max="100"
-                value={quantity || ""}
-                onChange={(e) => {
-                  const val = parseInt(e.target.value);
-                  if (isNaN(val)) {
-                    setQuantity(0 as any);
-                  } else {
-                    setQuantity(Math.min(100, Math.max(1, val)));
-                  }
-                }}
-                onBlur={(e) => {
-                  const val = parseInt(e.target.value);
-                  if (isNaN(val) || val < 1) setQuantity(1);
-                }}
-                disabled={isProcessing}
-                className="w-16 font-mono text-lg font-bold text-center text-dark-blue bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-dark-blue/30 rounded px-1 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none m-0"
-              />
-              <button
-                onClick={() => setQuantity(Math.min(100, quantity + 1))}
-                disabled={quantity >= 100 || isProcessing}
-                className="w-8 h-8 flex items-center justify-center text-xl font-bold text-dark-blue bg-white rounded shadow-sm hover:bg-gray-50 disabled:opacity-50"
-              >
-                +
-              </button>
+          {typeof userTier === "number" && userTier > 0 && (
+            <div className="mb-6 flex items-center justify-center gap-2 rounded-full bg-[#2B5434]/10 border border-[#2B5434]/20 px-4 py-2 text-sm font-semibold text-[#2B5434]">
+              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {userTier} Homestead {userTier === 1 ? "Visit" : "Visits"}{" "}
+                credited
+              </span>
             </div>
-          </div>
+          )}
 
           {errorMsg && (
             <div className="mb-4 p-3 bg-red/10 text-red text-sm rounded font-bold border border-red/30">
@@ -103,11 +70,11 @@ export function ClaimModal({
             </Button>
             <Button
               variant="primary"
-              onClick={() => onConfirm(quantity)}
+              onClick={onConfirm}
               disabled={isProcessing}
               className="flex-[2]"
             >
-              Pay ${total.toFixed(2)}
+              Claim Plot #{activePlot}
             </Button>
           </div>
         </Modal>

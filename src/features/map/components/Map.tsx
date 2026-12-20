@@ -12,7 +12,6 @@ import { Spinner } from "../../../components/ui/Spinner";
 
 import { useMapState } from "../api/useMapState";
 import { useClaimPlot } from "../api/useClaimPlot";
-import { usePurchaseRounds } from "../../payment/api/usePurchaseRounds";
 import {
   CITY_TARGETS,
   CITIES,
@@ -43,9 +42,8 @@ export default function OklahomaPlotMap() {
       .toUpperCase();
   };
 
-  const { data: mapState, isLoading } = useMapState(currentUserId);
+  const { data: mapState, isLoading, isFetching } = useMapState(currentUserId);
   const claimPlotMutation = useClaimPlot();
-  const { mutateAsync: purchaseRounds } = usePurchaseRounds();
 
   const [pendingPlots, setPendingPlots] = useState<number[]>([]);
   const [showClaimModal, setShowClaimModal] = useState(false);
@@ -133,11 +131,30 @@ export default function OklahomaPlotMap() {
     }
   }, [isLoading, mapState?.myPlotId, navigate, imageLoaded]);
 
+  useEffect(() => {
+    if (
+      !isLoading &&
+      !isFetching &&
+      mapState &&
+      mapState.myPlotId === null &&
+      !mapState.canClaim
+    ) {
+      navigate("/visit-payment", {
+        replace: true,
+        state: { isNewUser: true },
+      });
+    }
+  }, [isLoading, isFetching, mapState, navigate]);
+
   const handlePlotClick = useCallback(
     (plotId: number) => {
       if (plotDetails[plotId] || pendingPlots.includes(plotId)) return;
 
       if (!mapState?.canClaim) {
+        if (mapState?.myPlotId === null) {
+          navigate("/visit-payment", { state: { isNewUser: true } });
+          return;
+        }
         alert(
           "You have already claimed a plot. You can only claim one plot total.",
         );
@@ -149,20 +166,14 @@ export default function OklahomaPlotMap() {
       setShowClaimModal(true);
       setErrorMsg("");
     },
-    [plotDetails, pendingPlots, mapState?.canClaim],
+    [plotDetails, pendingPlots, mapState?.canClaim, mapState?.myPlotId, navigate],
   );
 
-  const handleInitiatePayment = async (quantity: number) => {
+  const handleConfirmClaim = async () => {
     if (activePlot === null || !currentUserId) return;
     setIsProcessing(true);
     setErrorMsg("");
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      
-      if (quantity > 1) {
-        await purchaseRounds({ userId: currentUserId, quantity: quantity - 1 });
-      }
-
       await claimPlotMutation.mutateAsync({
         plotId: activePlot,
         userId: currentUserId,
@@ -449,8 +460,9 @@ export default function OklahomaPlotMap() {
           activePlot={activePlot}
           isProcessing={isProcessing}
           errorMsg={errorMsg}
+          userTier={mapState?.userTier}
           onCancel={handleCancel}
-          onConfirm={handleInitiatePayment}
+          onConfirm={handleConfirmClaim}
         />
       )}
     </div>

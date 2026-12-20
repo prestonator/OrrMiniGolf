@@ -16,6 +16,7 @@ const MAX_ROUNDS = 20;
 
 interface VisitCheckoutProps {
   alias?: string;
+  isNewUser?: boolean;
   status: SquareCheckoutStatus;
   unitPriceCents: number;
   errorMessage: string | null;
@@ -30,6 +31,7 @@ interface VisitCheckoutProps {
 
 export function VisitCheckout({
   alias,
+  isNewUser = false,
   status,
   unitPriceCents,
   errorMessage,
@@ -64,7 +66,10 @@ export function VisitCheckout({
   const isCompleted = status === "completed";
   const isCanceled = status === "canceled";
   const isError = status === "error";
-  const needsPlotClaim = hasPlot === false || !!unclaimedVisitId;
+  const needsPlotClaim =
+    hasPlot === false ||
+    !!unclaimedVisitId ||
+    (hasPlot === undefined && isNewUser);
 
   if (isCompleted) {
     return (
@@ -76,7 +81,9 @@ export function VisitCheckout({
           Payment Confirmed!
         </h2>
         <p className="text-dark-blue/80 text-base font-medium mb-5">
-          Thank you{alias ? `, ${alias}` : ""}. Your homestead has been updated.
+          {needsPlotClaim
+            ? `Thank you${alias ? `, ${alias}` : ""}. Your rounds are credited — time to claim your plot!`
+            : `Thank you${alias ? `, ${alias}` : ""}. Your homestead has been updated.`}
         </p>
 
         {typeof totalVisits === "number" && (
@@ -104,13 +111,21 @@ export function VisitCheckout({
     <>
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-dark-blue font-serif uppercase tracking-wider mb-2">
-          Return Visit
+          {isNewUser ? "Stake Your Claim" : "Return Visit"}
         </h2>
         <p className="text-dark-blue text-lg font-semibold leading-snug">
-          {alias ? `Welcome back, ${alias}!` : "Welcome back!"}
+          {isNewUser
+            ? alias
+              ? `Welcome, ${alias}!`
+              : "Welcome, Pioneer!"
+            : alias
+              ? `Welcome back, ${alias}!`
+              : "Welcome back!"}
         </p>
         <p className="text-dark-blue/75 text-sm font-medium mt-1">
-          Ready to build your homestead?
+          {isNewUser
+            ? "Choose your rounds to claim your homestead plot."
+            : "Ready to build your homestead?"}
         </p>
       </div>
 
@@ -185,7 +200,8 @@ export function VisitCheckout({
           <div className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#2B5434]/10 border border-[#2B5434]/20 px-3 py-1.5 text-xs sm:text-sm font-medium text-[#2B5434]">
             <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
-              +{quantity || 0} Homestead {visitLabel} added to your plot
+              +{quantity || 0} Homestead {visitLabel}{" "}
+              {isNewUser ? "& claim your plot" : "added to your plot"}
             </span>
           </div>
 

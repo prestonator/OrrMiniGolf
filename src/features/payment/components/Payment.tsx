@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useKioskStore } from "../../../store/useKioskStore";
 import { useSquareCheckout } from "../../../hooks/useSquareCheckout";
@@ -22,10 +22,15 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
   const paymentCancelledRef = useRef(false);
   const invalidatedCheckoutRef = useRef<string | null>(null);
 
+  const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const session = useKioskStore((state) => state.session);
   const setTimerPaused = useKioskStore((state) => state.setTimerPaused);
+
+  const isNewUser = Boolean(
+    (location.state as { isNewUser?: boolean } | null)?.isNewUser,
+  );
 
   const {
     startCheckout,
@@ -74,8 +79,11 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
       void queryClient.invalidateQueries({ queryKey: ["gameState"] });
     }
 
-    const destination =
-      hasPlot === false || !!unclaimedVisitId ? "/map" : "/game";
+    const needsPlot =
+      hasPlot === false ||
+      !!unclaimedVisitId ||
+      (hasPlot === undefined && isNewUser);
+    const destination = needsPlot ? "/map" : "/game";
     const timer = setTimeout(() => {
       navigate(destination);
     }, 1800);
@@ -87,6 +95,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     checkoutId,
     hasPlot,
     unclaimedVisitId,
+    isNewUser,
     queryClient,
     navigate,
   ]);
@@ -161,6 +170,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
       {mode === "visit" ? (
         <VisitCheckout
           alias={session?.alias}
+          isNewUser={isNewUser}
           status={checkoutStatus}
           unitPriceCents={unitPriceCents}
           errorMessage={errorMessage}

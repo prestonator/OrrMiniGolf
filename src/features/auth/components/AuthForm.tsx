@@ -61,11 +61,13 @@ export function AuthForm() {
           const mapState = await getMapState(pioneerId);
           if (mapState.myPlotId !== null) {
             navigate("/visit-payment");
-          } else {
+          } else if (mapState.canClaim) {
             navigate("/map");
+          } else {
+            navigate("/visit-payment", { state: { isNewUser: true } });
           }
         } catch {
-          navigate("/map");
+          navigate("/visit-payment");
         }
       }, 2000);
     },
@@ -127,7 +129,7 @@ export function AuthForm() {
         alias: data.user.first_name,
         email: data.user.email ?? variables.email,
       });
-      navigate("/map");
+      navigate("/visit-payment", { state: { isNewUser: true } });
     },
     onError: (error) => {
       setLocalError(error.message || "An unexpected error occurred");
