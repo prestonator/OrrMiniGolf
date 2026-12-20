@@ -69,6 +69,7 @@ export interface CheckoutStatusResponse {
   cancelReason: string | null;
   amountCents: number;
   roundsPurchased: number;
+  credited?: boolean;
   creditedToHomestead: boolean;
   totalVisits?: number;
   unclaimedVisitId?: string | null;

@@ -7,7 +7,7 @@ const UUID_REGEX =
 
 function resolveUnitPriceCents(): number {
   const raw = Number(
-    process.env.ROUND_PRICE_CENTS || process.env.VITE_ROUND_PRICE_CENTS || 1500,
+    process.env.VITE_ROUND_PRICE_CENTS || process.env.ROUND_PRICE_CENTS || 1500,
   );
   return Number.isFinite(raw) && Number.isInteger(raw) && raw > 0 ? raw : 1500;
 }

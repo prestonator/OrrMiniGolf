@@ -8,6 +8,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import type { SquareCheckoutStatus } from "../../../hooks/useSquareCheckout";
+import { getRoundPriceCents } from "../../../lib/pricing";
 import { SquareMark } from "./SquareMark";
 
 const MIN_ROUNDS = 1;
@@ -45,7 +46,7 @@ export function VisitCheckout({
   const safeUnitPriceCents =
     Number.isFinite(unitPriceCents) && unitPriceCents > 0
       ? unitPriceCents
-      : 1500;
+      : getRoundPriceCents();
   const clampedQuantity = Math.min(
     MAX_ROUNDS,
     Math.max(MIN_ROUNDS, quantity || MIN_ROUNDS),

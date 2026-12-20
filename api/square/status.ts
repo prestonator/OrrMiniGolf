@@ -1,4 +1,8 @@
-import { getSquareClient, serializeSquareObject } from '../_lib/square.js';
+import {
+  getCheckoutStatusRank,
+  getSquareClient,
+  serializeSquareObject,
+} from '../_lib/square.js';
 import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 const FALLBACK_POLL_DELAY_MS = 8000;
@@ -31,76 +35,113 @@ export async function GET(request: Request): Promise<Response> {
       return Response.json({ error: 'Payment not found.' }, { status: 404 });
     }
 
-    let status: string = payment.status;
+    let status: string = payment.status?.toUpperCase() ?? payment.status;
     let cancelReason: string | null = payment.cancel_reason ?? null;
     let creditedToHomestead: boolean = Boolean(payment.credited_to_homestead);
 
-    const createdAtMs = Date.parse(payment.created_at);
-    const shouldPollSquare =
-      (status === 'PENDING' || status === 'IN_PROGRESS') &&
-      Number.isFinite(createdAtMs) &&
-      Date.now() - createdAtMs > FALLBACK_POLL_DELAY_MS;
+    const isAlreadyCompleted =
+      status === 'COMPLETED' || creditedToHomestead === true;
 
-    if (shouldPollSquare) {
-      try {
-        const client = getSquareClient();
-        const remote = await client.terminal.checkouts.get({ checkoutId });
-        const checkout = remote.checkout;
+    if (isAlreadyCompleted) {
+      status = 'COMPLETED';
+      creditedToHomestead = true;
+    } else {
+      const createdAtMs = Date.parse(payment.created_at);
+      const shouldPollSquare =
+        (status === 'PENDING' || status === 'IN_PROGRESS') &&
+        Number.isFinite(createdAtMs) &&
+        Date.now() - createdAtMs > FALLBACK_POLL_DELAY_MS;
 
-        if (checkout?.status === 'COMPLETED') {
-          const { error: rpcError } = await supabaseAdmin.rpc(
-            'complete_kiosk_payment',
-            {
-              p_square_checkout_id: checkoutId,
-              p_square_payment_id: checkout.paymentIds?.[0] ?? null,
-              p_raw_webhook: serializeSquareObject(checkout),
-            },
-          );
+      if (shouldPollSquare) {
+        try {
+          const client = getSquareClient();
+          const remote = await client.terminal.checkouts.get({ checkoutId });
+          const checkout = remote.checkout;
+          const remoteStatus =
+            typeof checkout?.status === 'string'
+              ? checkout.status.toUpperCase()
+              : null;
 
-          if (rpcError) {
-            console.error('complete_kiosk_payment RPC failed during status poll:', rpcError);
+          if (remoteStatus === 'COMPLETED' && checkout) {
+            const { error: rpcError } = await supabaseAdmin.rpc(
+              'complete_kiosk_payment',
+              {
+                p_square_checkout_id: checkoutId,
+                p_square_payment_id: checkout.paymentIds?.[0] ?? null,
+                p_raw_webhook: serializeSquareObject(checkout),
+              },
+            );
+
+            if (rpcError) {
+              console.error(
+                'complete_kiosk_payment RPC failed during status poll:',
+                rpcError,
+              );
+            }
+
+            const { data: refreshed, error: refreshError } = await supabaseAdmin
+              .from('kiosk_payments')
+              .select('status, cancel_reason, credited_to_homestead')
+              .eq('square_checkout_id', checkoutId)
+              .maybeSingle();
+
+            if (!refreshError && refreshed) {
+              status = refreshed.status?.toUpperCase() ?? 'COMPLETED';
+              cancelReason = refreshed.cancel_reason ?? null;
+              creditedToHomestead = Boolean(refreshed.credited_to_homestead);
+            } else {
+              status = 'COMPLETED';
+              cancelReason = checkout.cancelReason ?? null;
+            }
+          } else if (checkout && remoteStatus) {
+            const existingRank = getCheckoutStatusRank(status);
+            const remoteRank = getCheckoutStatusRank(remoteStatus);
+
+            if (remoteRank > existingRank) {
+              const nextCancelReason = checkout.cancelReason ?? null;
+              const { data: updated, error: updateError } = await supabaseAdmin
+                .from('kiosk_payments')
+                .update({
+                  status: remoteStatus,
+                  cancel_reason: nextCancelReason,
+                  raw_last_webhook: serializeSquareObject(checkout),
+                  updated_at: new Date().toISOString(),
+                })
+                .eq('square_checkout_id', checkoutId)
+                .neq('status', 'COMPLETED')
+                .eq('credited_to_homestead', false)
+                .select('status, cancel_reason, credited_to_homestead')
+                .maybeSingle();
+
+              if (updateError) {
+                console.error(
+                  'Failed to sync polled checkout status:',
+                  updateError,
+                );
+              } else if (updated) {
+                status = updated.status?.toUpperCase() ?? remoteStatus;
+                cancelReason = updated.cancel_reason ?? null;
+                creditedToHomestead = Boolean(updated.credited_to_homestead);
+              } else {
+                // Guarded update matched 0 rows (e.g., webhook completed it concurrently); re-fetch.
+                const { data: refreshed, error: refreshError } =
+                  await supabaseAdmin
+                    .from('kiosk_payments')
+                    .select('status, cancel_reason, credited_to_homestead')
+                    .eq('square_checkout_id', checkoutId)
+                    .maybeSingle();
+
+                if (!refreshError && refreshed) {
+                  status = refreshed.status?.toUpperCase() ?? status;
+                  cancelReason = refreshed.cancel_reason ?? null;
+                  creditedToHomestead = Boolean(refreshed.credited_to_homestead);
+                }
+              }
+            }
           }
-
-          const { data: refreshed, error: refreshError } = await supabaseAdmin
-            .from('kiosk_payments')
-            .select('status, cancel_reason, credited_to_homestead')
-            .eq('square_checkout_id', checkoutId)
-            .maybeSingle();
-
-          if (!refreshError && refreshed) {
-            status = refreshed.status;
-            cancelReason = refreshed.cancel_reason ?? null;
-            creditedToHomestead = Boolean(refreshed.credited_to_homestead);
-          } else {
-            status = 'COMPLETED';
-            cancelReason = checkout.cancelReason ?? null;
-          }
-        } else if (
-          checkout?.status &&
-          (checkout.status === 'CANCELED' ||
-            checkout.status === 'IN_PROGRESS' ||
-            checkout.status !== status)
-        ) {
-          const nextCancelReason = checkout.cancelReason ?? null;
-          const { error: updateError } = await supabaseAdmin
-            .from('kiosk_payments')
-            .update({
-              status: checkout.status,
-              cancel_reason: nextCancelReason,
-              raw_last_webhook: serializeSquareObject(checkout),
-              updated_at: new Date().toISOString(),
-            })
-            .eq('square_checkout_id', checkoutId);
-
-          if (updateError) {
-            console.error('Failed to sync polled checkout status:', updateError);
-          }
-
-          status = checkout.status;
-          cancelReason = nextCancelReason;
+        } catch (pollErr) {
+          console.warn('Fallback Square checkout poll failed:', pollErr);
         }
-      } catch (pollErr) {
-        console.warn('Fallback Square checkout poll failed:', pollErr);
       }
     }
 
@@ -160,6 +201,7 @@ export async function GET(request: Request): Promise<Response> {
         cancelReason,
         amountCents: payment.amount_cents,
         roundsPurchased: payment.rounds_purchased,
+        credited: creditedToHomestead,
         creditedToHomestead,
         ...(status === 'COMPLETED'
           ? { totalVisits, hasPlot, unclaimedVisitId }

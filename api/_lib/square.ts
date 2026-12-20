@@ -9,6 +9,23 @@ export const SANDBOX_TEST_DEVICES = {
   OFFLINE_PENDING: 'da40d603-c2ea-4a65-8cfd-f42e36dab0c7',
 } as const;
 
+export const CHECKOUT_STATUS_RANK: Record<string, number> = {
+  PENDING: 1,
+  IN_PROGRESS: 2,
+  CANCEL_REQUESTED: 3,
+  CANCELED: 4,
+  COMPLETED: 5,
+};
+
+export function getCheckoutStatusRank(
+  status: string | null | undefined,
+): number {
+  if (!status) {
+    return 0;
+  }
+  return CHECKOUT_STATUS_RANK[status.toUpperCase()] ?? 0;
+}
+
 /**
  * Resolves the active Square environment mode from `SQUARE_ENVIRONMENT`.
  * Defaults to `'sandbox'` when unset or unrecognized.

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, CreditCard, Flag } from "lucide-react";
+import { getRoundPriceCents } from "../../../lib/pricing";
 import { SquareMark } from "./SquareMark";
 
 interface QuickRoundCheckoutProps {
@@ -21,7 +22,7 @@ export function QuickRoundCheckout({
   onCancelPayment,
 }: QuickRoundCheckoutProps) {
   const [quantity, setQuantity] = useState(1);
-  const pricePerRound = 15.0;
+  const pricePerRound = getRoundPriceCents() / 100;
   const total = quantity * pricePerRound;
   const roundLabel = quantity === 1 ? "Round" : "Rounds";
 

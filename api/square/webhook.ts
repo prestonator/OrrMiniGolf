@@ -1,4 +1,7 @@
-import { verifySquareWebhookSignature } from '../_lib/square.js';
+import {
+  getCheckoutStatusRank,
+  verifySquareWebhookSignature,
+} from '../_lib/square.js';
 import { supabaseAdmin } from '../_lib/supabase-admin.js';
 
 interface SquareWebhookEvent {
@@ -79,7 +82,12 @@ export async function POST(request: Request): Promise<Response> {
     if (eventType === 'terminal.checkout.updated') {
       const checkout = event?.data?.object?.checkout;
       if (checkout?.id) {
-        if (checkout.status === 'COMPLETED') {
+        const incomingStatus =
+          typeof checkout.status === 'string'
+            ? checkout.status.toUpperCase()
+            : null;
+
+        if (incomingStatus === 'COMPLETED') {
           const { error: rpcError } = await supabaseAdmin.rpc(
             'complete_kiosk_payment',
             {
@@ -93,15 +101,57 @@ export async function POST(request: Request): Promise<Response> {
             console.error('complete_kiosk_payment RPC failed on webhook:', rpcError);
           }
         } else {
+          const { data: existing, error: fetchError } = await supabaseAdmin
+            .from('kiosk_payments')
+            .select('status, credited_to_homestead')
+            .eq('square_checkout_id', checkout.id)
+            .maybeSingle();
+
+          if (fetchError) {
+            console.error(
+              'Failed to inspect existing kiosk payment before webhook update:',
+              fetchError,
+            );
+            return new Response('OK', { status: 200 });
+          }
+
+          const existingStatus =
+            typeof existing?.status === 'string'
+              ? existing.status.toUpperCase()
+              : null;
+          const existingRank = getCheckoutStatusRank(existingStatus);
+          const incomingRank = getCheckoutStatusRank(incomingStatus);
+
+          if (
+            !existing ||
+            existingStatus === 'COMPLETED' ||
+            existing.credited_to_homestead === true ||
+            incomingRank === 0 ||
+            incomingRank <= existingRank
+          ) {
+            console.log(
+              '[square webhook] Ignoring stale/out-of-order checkout event',
+              {
+                checkoutId: checkout.id,
+                existingStatus,
+                creditedToHomestead: Boolean(existing?.credited_to_homestead),
+                incomingStatus,
+              },
+            );
+            return new Response('OK', { status: 200 });
+          }
+
           const { error: updateError } = await supabaseAdmin
             .from('kiosk_payments')
             .update({
-              status: checkout.status,
+              status: incomingStatus,
               cancel_reason: checkout.cancel_reason ?? null,
               raw_last_webhook: event,
               updated_at: new Date().toISOString(),
             })
-            .eq('square_checkout_id', checkout.id);
+            .eq('square_checkout_id', checkout.id)
+            .neq('status', 'COMPLETED')
+            .eq('credited_to_homestead', false);
 
           if (updateError) {
             console.error('Failed to update kiosk payment from webhook:', updateError);

@@ -26,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const { data: payment, error: fetchError } = await supabaseAdmin
       .from('kiosk_payments')
-      .select('id, status')
+      .select('id, status, credited_to_homestead')
       .eq('square_checkout_id', checkoutId)
       .maybeSingle();
 
@@ -39,11 +39,22 @@ export async function POST(request: Request): Promise<Response> {
       return Response.json({ error: 'Payment not found.' }, { status: 404 });
     }
 
-    if (payment.status === 'COMPLETED' || payment.status === 'CANCELED') {
+    if (payment.credited_to_homestead === true || payment.status === 'COMPLETED') {
       return Response.json(
         {
           checkoutId,
-          status: payment.status,
+          status: 'COMPLETED',
+          alreadyFinal: true,
+        },
+        { status: 200 },
+      );
+    }
+
+    if (payment.status === 'CANCELED') {
+      return Response.json(
+        {
+          checkoutId,
+          status: 'CANCELED',
           alreadyFinal: true,
         },
         { status: 200 },
@@ -71,7 +82,9 @@ export async function POST(request: Request): Promise<Response> {
           raw_last_webhook: serializeSquareObject(result.checkout ?? result),
           updated_at: new Date().toISOString(),
         })
-        .eq('square_checkout_id', checkoutId);
+        .eq('square_checkout_id', checkoutId)
+        .neq('status', 'COMPLETED')
+        .eq('credited_to_homestead', false);
 
       if (updateError) {
         console.error('Failed to update canceled payment:', updateError);
@@ -115,7 +128,9 @@ export async function POST(request: Request): Promise<Response> {
               raw_last_webhook: serializeSquareObject(remoteCheckout),
               updated_at: new Date().toISOString(),
             })
-            .eq('square_checkout_id', checkoutId);
+            .eq('square_checkout_id', checkoutId)
+            .neq('status', 'COMPLETED')
+            .eq('credited_to_homestead', false);
           if (syncError) {
             console.error('Failed to sync canceled payment:', syncError);
           }

@@ -4,11 +4,11 @@ import type {
   CheckoutResponse,
   CheckoutStatusResponse,
 } from "../types/square";
+import { getRoundPriceCents } from "../lib/pricing";
 import { supabase } from "../utils/supabase";
 
 const STATION_STORAGE_KEY = "kiosk_station_code";
 const DEFAULT_STATION_CODE = "KIOSK-1";
-const DEFAULT_UNIT_PRICE_CENTS = 1500;
 const POLL_INTERVAL_MS = 2500;
 
 export type SquareCheckoutStatus =
@@ -47,7 +47,8 @@ function resolveStationCode(): string {
   try {
     const param = new URLSearchParams(window.location.search)
       .get("station")
-      ?.trim();
+      ?.trim()
+      .toUpperCase();
     if (param) {
       try {
         window.localStorage.setItem(STATION_STORAGE_KEY, param);
@@ -61,7 +62,10 @@ function resolveStationCode(): string {
   }
 
   try {
-    const stored = window.localStorage.getItem(STATION_STORAGE_KEY)?.trim();
+    const stored = window.localStorage
+      .getItem(STATION_STORAGE_KEY)
+      ?.trim()
+      .toUpperCase();
     if (stored) {
       return stored;
     }
@@ -70,14 +74,6 @@ function resolveStationCode(): string {
   }
 
   return DEFAULT_STATION_CODE;
-}
-
-function resolveUnitPriceCents(): number {
-  const raw = Number(import.meta.env.VITE_ROUND_PRICE_CENTS || 1500);
-  if (!Number.isFinite(raw) || raw <= 0) {
-    return DEFAULT_UNIT_PRICE_CENTS;
-  }
-  return Math.round(raw);
 }
 
 function formatCancelReason(reason: string | null | undefined): string {
@@ -99,19 +95,38 @@ async function readApiError(
   response: Response,
   fallback: string,
 ): Promise<string> {
+  const statusPrefix = `HTTP ${response.status}`;
+  let rawText = "";
   try {
-    const body = (await response.json()) as {
+    rawText = await response.text();
+  } catch {
+    return `${fallback} (${statusPrefix})`;
+  }
+
+  const trimmed = rawText.trim();
+  if (!trimmed) {
+    return `${fallback} (${statusPrefix})`;
+  }
+
+  try {
+    const body = JSON.parse(trimmed) as {
       error?: string;
       message?: string;
     };
     const msg = body?.error || body?.message;
     if (typeof msg === "string" && msg.trim().length > 0) {
-      return msg.trim();
+      return `${msg.trim()} (${statusPrefix})`;
     }
   } catch {
-    // Fall back to default message if response is not JSON.
+    // Response was not JSON; surface concise non-HTML plain text when available.
+    if (!trimmed.startsWith("<")) {
+      const snippet =
+        trimmed.length > 160 ? `${trimmed.slice(0, 160)}…` : trimmed;
+      return `${fallback} (${statusPrefix}: ${snippet})`;
+    }
   }
-  return fallback;
+
+  return `${fallback} (${statusPrefix})`;
 }
 
 async function fetchCheckoutStatus(
@@ -131,8 +146,10 @@ async function fetchCheckoutStatus(
 }
 
 export function useSquareCheckout(): UseSquareCheckoutResult {
-  const [stationCode] = useState<string>(() => resolveStationCode());
-  const [unitPriceCents] = useState<number>(() => resolveUnitPriceCents());
+  const [stationCode, setStationCode] = useState<string>(() =>
+    resolveStationCode(),
+  );
+  const [unitPriceCents] = useState<number>(() => getRoundPriceCents());
 
   const [status, setStatus] = useState<SquareCheckoutStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -144,10 +161,33 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
   const channelRef = useRef<RealtimeChannel | null>(null);
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const settledRef = useRef(false);
+  const isCompletedRef = useRef(false);
   const activeCheckoutIdRef = useRef<string | null>(null);
   const attemptIdRef = useRef(0);
   const isMountedRef = useRef(true);
   const isPollingStatusRef = useRef(false);
+
+  useEffect(() => {
+    const syncStation = () => {
+      setStationCode(resolveStationCode());
+    };
+
+    const handleStationEvent = (event: Event) => {
+      const custom = event as CustomEvent<string>;
+      if (typeof custom.detail === "string" && custom.detail.trim()) {
+        setStationCode(custom.detail.trim().toUpperCase());
+      } else {
+        syncStation();
+      }
+    };
+
+    window.addEventListener("storage", syncStation);
+    window.addEventListener("kiosk-station-change", handleStationEvent);
+    return () => {
+      window.removeEventListener("storage", syncStation);
+      window.removeEventListener("kiosk-station-change", handleStationEvent);
+    };
+  }, []);
 
   const cleanupListeners = useCallback(() => {
     if (pollIntervalRef.current !== null) {
@@ -176,6 +216,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       prefetched?: CheckoutStatusResponse,
     ) => {
       if (
+        isCompletedRef.current ||
         settledRef.current ||
         attemptId !== attemptIdRef.current ||
         !isMountedRef.current
@@ -183,6 +224,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
         return;
       }
 
+      isCompletedRef.current = true;
       settledRef.current = true;
       cleanupListeners();
 
@@ -205,6 +247,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
   const finalizeCanceled = useCallback(
     (reason: string | null | undefined, attemptId: number) => {
       if (
+        isCompletedRef.current ||
         settledRef.current ||
         attemptId !== attemptIdRef.current ||
         !isMountedRef.current
@@ -215,7 +258,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       settledRef.current = true;
       cleanupListeners();
       setErrorMessage(formatCancelReason(reason));
-      setStatus("canceled");
+      setStatus((prev) => (prev === "completed" ? prev : "canceled"));
     },
     [cleanupListeners],
   );
@@ -225,8 +268,12 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       cleanupListeners();
       const attemptId = ++attemptIdRef.current;
       settledRef.current = false;
+      isCompletedRef.current = false;
       activeCheckoutIdRef.current = null;
       isPollingStatusRef.current = false;
+
+      const resolvedStation = resolveStationCode();
+      setStationCode(resolvedStation);
 
       setCheckoutId(null);
       setErrorMessage(null);
@@ -235,27 +282,17 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       setHasPlot(undefined);
       setStatus("creating");
 
-      let checkoutData: CheckoutResponse;
+      let response: Response;
       try {
-        const response = await fetch("/api/square/checkout", {
+        response = await fetch("/api/square/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ profileId, stationCode, rounds }),
+          body: JSON.stringify({
+            profileId,
+            stationCode: resolvedStation,
+            rounds,
+          }),
         });
-
-        if (!response.ok) {
-          const msg = await readApiError(
-            response,
-            "Unable to start Square Terminal checkout. Please try again.",
-          );
-          if (attemptId === attemptIdRef.current && isMountedRef.current) {
-            setErrorMessage(msg);
-            setStatus("error");
-          }
-          return;
-        }
-
-        checkoutData = (await response.json()) as CheckoutResponse;
       } catch {
         if (attemptId === attemptIdRef.current && isMountedRef.current) {
           setErrorMessage(
@@ -266,10 +303,37 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
         return;
       }
 
+      if (!response.ok) {
+        const msg = await readApiError(
+          response,
+          "Unable to start Square Terminal checkout. Please try again.",
+        );
+        if (attemptId === attemptIdRef.current && isMountedRef.current) {
+          setErrorMessage(msg);
+          setStatus("error");
+        }
+        return;
+      }
+
+      let rawBody = "";
+      let checkoutData: CheckoutResponse;
+      try {
+        rawBody = await response.text();
+        checkoutData = JSON.parse(rawBody) as CheckoutResponse;
+      } catch {
+        if (attemptId === attemptIdRef.current && isMountedRef.current) {
+          setErrorMessage(
+            `Payment service returned an unexpected non-JSON response (HTTP ${response.status}).`,
+          );
+          setStatus("error");
+        }
+        return;
+      }
+
       if (!checkoutData?.checkoutId) {
         if (attemptId === attemptIdRef.current && isMountedRef.current) {
           setErrorMessage(
-            "Payment service returned an invalid checkout response.",
+            `Payment service returned an invalid checkout response (HTTP ${response.status}).`,
           );
           setStatus("error");
         }
@@ -314,19 +378,28 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
             filter: `square_checkout_id=eq.${createdCheckoutId}`,
           },
           (payload) => {
-            if (settledRef.current || attemptId !== attemptIdRef.current) {
+            if (
+              isCompletedRef.current ||
+              settledRef.current ||
+              attemptId !== attemptIdRef.current
+            ) {
               return;
             }
             const nextRow = payload.new as {
               status?: string;
               cancel_reason?: string | null;
+              credited_to_homestead?: boolean;
             };
             const rowStatus = nextRow?.status?.toUpperCase();
-            if (rowStatus === "COMPLETED") {
+            if (
+              rowStatus === "COMPLETED" ||
+              nextRow?.credited_to_homestead === true
+            ) {
               void finalizeCompleted(createdCheckoutId, attemptId);
             } else if (rowStatus === "CANCELED") {
               finalizeCanceled(nextRow.cancel_reason, attemptId);
             }
+            // Ignore late PENDING / IN_PROGRESS / CANCEL_REQUESTED updates.
           },
         )
         .subscribe();
@@ -335,6 +408,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
 
       pollIntervalRef.current = setInterval(() => {
         if (
+          isCompletedRef.current ||
           settledRef.current ||
           attemptId !== attemptIdRef.current ||
           !isMountedRef.current ||
@@ -348,6 +422,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
           .then((statusData) => {
             if (
               !statusData ||
+              isCompletedRef.current ||
               settledRef.current ||
               attemptId !== attemptIdRef.current ||
               !isMountedRef.current
@@ -355,7 +430,11 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
               return;
             }
             const remoteStatus = statusData.status?.toUpperCase();
-            if (remoteStatus === "COMPLETED") {
+            if (
+              remoteStatus === "COMPLETED" ||
+              statusData.credited === true ||
+              statusData.creditedToHomestead === true
+            ) {
               return finalizeCompleted(
                 createdCheckoutId,
                 attemptId,
@@ -365,16 +444,21 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
             if (remoteStatus === "CANCELED") {
               finalizeCanceled(statusData.cancelReason, attemptId);
             }
+            // Ignore late PENDING / IN_PROGRESS / CANCEL_REQUESTED responses.
           })
           .finally(() => {
             isPollingStatusRef.current = false;
           });
       }, POLL_INTERVAL_MS);
     },
-    [cleanupListeners, finalizeCanceled, finalizeCompleted, stationCode],
+    [cleanupListeners, finalizeCanceled, finalizeCompleted],
   );
 
   const cancelCheckout = useCallback(async () => {
+    if (isCompletedRef.current || settledRef.current) {
+      return;
+    }
+
     const activeId = activeCheckoutIdRef.current;
     cleanupListeners();
 
@@ -383,7 +467,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       settledRef.current = true;
       if (attemptId === attemptIdRef.current && isMountedRef.current) {
         setErrorMessage(formatCancelReason("SELLER_CANCELED"));
-        setStatus("canceled");
+        setStatus((prev) => (prev === "completed" ? prev : "canceled"));
       }
       return;
     }
@@ -407,12 +491,17 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       // Transition gracefully to canceled below if the cancel request fails.
     }
 
+    if (isCompletedRef.current || settledRef.current) {
+      return;
+    }
+
     finalizeCanceled("SELLER_CANCELED", attemptId);
   }, [cleanupListeners, finalizeCanceled, finalizeCompleted]);
 
   const resetCheckout = useCallback(() => {
     attemptIdRef.current += 1;
     settledRef.current = false;
+    isCompletedRef.current = false;
     activeCheckoutIdRef.current = null;
     isPollingStatusRef.current = false;
     cleanupListeners();

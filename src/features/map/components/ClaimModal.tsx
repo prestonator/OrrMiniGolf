@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Modal } from "../../../components/ui/Modal";
 import { Button } from "../../../components/ui/Button";
+import { getRoundPriceCents } from "../../../lib/pricing";
 import { Spinner } from "../../../components/ui/Spinner";
 
 interface ClaimModalProps {
@@ -19,7 +20,7 @@ export function ClaimModal({
   onConfirm,
 }: ClaimModalProps) {
   const [quantity, setQuantity] = useState(1);
-  const pricePerRound = 15.0;
+  const pricePerRound = getRoundPriceCents() / 100;
   const total = quantity * pricePerRound;
 
   if (activePlot === null) return null;
