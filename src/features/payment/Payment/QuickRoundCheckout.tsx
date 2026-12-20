@@ -1,34 +1,68 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, CreditCard, Flag } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CreditCard,
+  Flag,
+  Nfc,
+  RotateCcw,
+} from "lucide-react";
+import type { SquareCheckoutStatus } from "../../../hooks/useSquareCheckout";
 import { getRoundPriceCents } from "../../../lib/pricing";
 import { SquareMark } from "./SquareMark";
 
+const MIN_ROUNDS = 1;
+const MAX_ROUNDS = 20;
+
 interface QuickRoundCheckoutProps {
-  paymentStatus: "idle" | "success";
+  status: SquareCheckoutStatus;
+  unitPriceCents: number;
   receiptCode: string;
-  isProcessing: boolean;
-  onSimulatePayment: (quantity: number) => void;
+  errorMessage: string | null;
+  onStartPayment: (rounds: number) => void;
+  onCancelPayment: () => void;
+  onReset: () => void;
   onCancel: () => void;
-  onCancelPayment?: () => void;
 }
 
 export function QuickRoundCheckout({
-  paymentStatus,
+  status,
+  unitPriceCents,
   receiptCode,
-  isProcessing,
-  onSimulatePayment,
-  onCancel,
+  errorMessage,
+  onStartPayment,
   onCancelPayment,
+  onReset,
+  onCancel,
 }: QuickRoundCheckoutProps) {
   const [quantity, setQuantity] = useState(1);
-  const pricePerRound = getRoundPriceCents() / 100;
-  const total = quantity * pricePerRound;
+
+  const safeUnitPriceCents =
+    Number.isFinite(unitPriceCents) && unitPriceCents > 0
+      ? unitPriceCents
+      : getRoundPriceCents();
+  const clampedQuantity = Math.min(
+    MAX_ROUNDS,
+    Math.max(MIN_ROUNDS, quantity || MIN_ROUNDS),
+  );
+  const totalFormatted = ((clampedQuantity * safeUnitPriceCents) / 100).toFixed(
+    2,
+  );
+  const displayTotalFormatted = (
+    ((quantity > 0 ? quantity : 0) * safeUnitPriceCents) /
+    100
+  ).toFixed(2);
   const roundLabel = quantity === 1 ? "Round" : "Rounds";
 
-  if (paymentStatus === "success") {
+  const isWaiting = status === "creating" || status === "waiting_terminal";
+  const isCompleted = status === "completed";
+  const isCanceled = status === "canceled";
+  const isError = status === "error";
+
+  if (isCompleted) {
     return (
-      <div className="py-4">
+      <div className="py-4" role="status" aria-live="polite">
         <div className="w-16 h-16 bg-[#2B5434] rounded-full flex items-center justify-center mx-auto mb-6 text-[#FDFBF7] shadow-md">
           <Check className="w-8 h-8" strokeWidth={3} aria-hidden="true" />
         </div>
@@ -78,8 +112,12 @@ export function QuickRoundCheckout({
               <button
                 type="button"
                 aria-label="Decrease quantity"
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                disabled={quantity <= 1 || isProcessing}
+                onClick={() =>
+                  setQuantity((prev) =>
+                    Math.max(MIN_ROUNDS, (prev || MIN_ROUNDS) - 1),
+                  )
+                }
+                disabled={quantity <= MIN_ROUNDS || isWaiting}
                 className="w-12 h-12 text-xl font-bold rounded-md flex items-center justify-center text-dark-blue bg-[#FCF9F2] border border-[#D6C7B2] shadow-xs hover:bg-[#EFE6D5] active:bg-[#E5D7BF] active:scale-95 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 select-none touch-manipulation"
               >
                 -
@@ -87,29 +125,37 @@ export function QuickRoundCheckout({
               <input
                 type="number"
                 aria-label="Quantity"
-                min="1"
-                max="100"
+                min={MIN_ROUNDS}
+                max={MAX_ROUNDS}
                 value={quantity || ""}
                 onChange={(e) => {
                   const val = parseInt(e.target.value, 10);
                   if (isNaN(val)) {
-                    setQuantity(0); // allow empty state briefly while typing
+                    setQuantity(0);
                   } else {
-                    setQuantity(Math.min(100, Math.max(1, val)));
+                    setQuantity(Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, val)));
                   }
                 }}
                 onBlur={(e) => {
                   const val = parseInt(e.target.value, 10);
-                  if (isNaN(val) || val < 1) setQuantity(1);
+                  if (isNaN(val) || val < MIN_ROUNDS) {
+                    setQuantity(MIN_ROUNDS);
+                  } else if (val > MAX_ROUNDS) {
+                    setQuantity(MAX_ROUNDS);
+                  }
                 }}
-                disabled={isProcessing}
+                disabled={isWaiting}
                 className="w-14 h-12 font-mono tabular-nums text-xl font-bold text-center text-dark-blue bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-dark-blue/20 rounded-md px-1 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none m-0"
               />
               <button
                 type="button"
                 aria-label="Increase quantity"
-                onClick={() => setQuantity(Math.min(100, quantity + 1))}
-                disabled={quantity >= 100 || isProcessing}
+                onClick={() =>
+                  setQuantity((prev) =>
+                    Math.min(MAX_ROUNDS, (prev || 0) + 1),
+                  )
+                }
+                disabled={quantity >= MAX_ROUNDS || isWaiting}
                 className="w-12 h-12 text-xl font-bold rounded-md flex items-center justify-center text-dark-blue bg-[#FCF9F2] border border-[#D6C7B2] shadow-xs hover:bg-[#EFE6D5] active:bg-[#E5D7BF] active:scale-95 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 select-none touch-manipulation"
               >
                 +
@@ -121,9 +167,9 @@ export function QuickRoundCheckout({
 
           <div className="text-dark-blue/90 font-semibold text-base sm:text-lg flex items-center justify-between gap-2">
             <span>
-              {quantity}x 18-Hole {roundLabel}
+              {quantity || 0}x 18-Hole {roundLabel}
             </span>
-            <span className="tabular-nums">${total.toFixed(2)}</span>
+            <span className="tabular-nums">${displayTotalFormatted}</span>
           </div>
 
           <div className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#2B5434]/10 border border-[#2B5434]/20 px-3 py-1.5 text-xs sm:text-sm font-medium text-[#2B5434]">
@@ -137,47 +183,112 @@ export function QuickRoundCheckout({
 
           <div className="text-dark-blue font-bold text-xl flex items-center justify-between gap-2">
             <span>Total</span>
-            <span className="tabular-nums">${total.toFixed(2)}</span>
+            <span className="tabular-nums">${displayTotalFormatted}</span>
           </div>
         </div>
 
-        {isProcessing ? (
+        {isWaiting ? (
           <div className="flex flex-col items-center gap-3">
             <div
               role="status"
               aria-live="polite"
-              className="w-full bg-dark-blue text-[#FDFBF7] border-2 border-[#2B5434] rounded-lg p-5 shadow-md text-center space-y-2"
+              className="w-full bg-dark-blue text-[#FDFBF7] border-2 border-[#2B5434] rounded-lg p-5 shadow-md text-center space-y-3"
             >
-              <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#FDFBF7]/80">
+              <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#FDFBF7]/85">
                 <span className="relative flex h-3 w-3" aria-hidden="true">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75" />
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-[#4ADE80]" />
                 </span>
                 <SquareMark className="w-4 h-4 shrink-0" />
-                <span>Awaiting Square Terminal</span>
+                <span>
+                  {status === "creating"
+                    ? "Connecting to Square Terminal…"
+                    : "Awaiting Square Terminal"}
+                </span>
               </div>
+
+              <div className="flex items-center justify-center py-1">
+                <div className="w-12 h-12 rounded-full bg-[#2B5434]/35 border border-[#4ADE80]/40 flex items-center justify-center animate-pulse">
+                  <Nfc
+                    className="w-6 h-6 text-[#4ADE80]"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
               <p className="text-base sm:text-lg font-medium leading-snug">
                 Check the Square Terminal to complete your{" "}
                 <span className="font-bold tabular-nums">
-                  ${total.toFixed(2)}
+                  ${totalFormatted}
                 </span>{" "}
                 payment
               </p>
             </div>
+
             <button
               type="button"
-              onClick={onCancelPayment ?? onCancel}
+              onClick={onCancelPayment}
               className="inline-flex items-center justify-center py-2.5 px-4 rounded-md text-sm font-semibold text-red/90 hover:text-red hover:bg-red/10 active:bg-red/15 transition-colors cursor-pointer touch-manipulation"
             >
               Cancel Terminal Request
+            </button>
+          </div>
+        ) : isCanceled || isError ? (
+          <div className="flex flex-col items-center gap-3">
+            <div
+              role="alert"
+              className={`w-full rounded-lg border p-4 text-center space-y-1.5 ${
+                isError
+                  ? "bg-red/8 border-red/30 text-dark-blue"
+                  : "bg-[#F4EDE1] border-[#D6C7B2] text-dark-blue"
+              }`}
+            >
+              <div
+                className={`flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider ${
+                  isError ? "text-red" : "text-dark-blue"
+                }`}
+              >
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {isError ? "Payment Error" : "Payment Canceled"}
+                </span>
+              </div>
+              <p className="text-sm text-dark-blue/80 font-medium leading-snug">
+                {errorMessage ||
+                  (isError
+                    ? "Unable to complete the Square Terminal request. Please try again."
+                    : "The Square Terminal payment was canceled.")}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onReset}
+              className="w-full py-4 px-5 rounded-lg bg-[#2B5434] hover:bg-[#224329] active:scale-[0.99] text-[#FDFBF7] font-bold text-lg uppercase tracking-wide shadow-md shadow-[#2B5434]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer touch-manipulation"
+            >
+              <RotateCcw
+                className="w-5 h-5 shrink-0"
+                strokeWidth={2.25}
+                aria-hidden="true"
+              />
+              <span>Try Again</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onCancel}
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-md text-sm font-semibold text-dark-blue/70 hover:text-dark-blue hover:bg-dark-blue/5 active:bg-dark-blue/10 transition-colors cursor-pointer touch-manipulation"
+            >
+              ← Cancel &amp; Return
             </button>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={() => onSimulatePayment(quantity)}
-              disabled={isProcessing || quantity < 1}
+              onClick={() => onStartPayment(clampedQuantity)}
+              disabled={quantity < MIN_ROUNDS || quantity > MAX_ROUNDS}
               className="w-full py-4 px-5 rounded-lg bg-[#2B5434] hover:bg-[#224329] active:scale-[0.99] text-[#FDFBF7] font-bold text-lg sm:text-xl uppercase tracking-wide shadow-md shadow-[#2B5434]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 touch-manipulation"
             >
               <CreditCard
@@ -186,7 +297,7 @@ export function QuickRoundCheckout({
                 aria-hidden="true"
               />
               <span className="tabular-nums">
-                PAY ${total.toFixed(2)} WITH SQUARE
+                PAY ${totalFormatted} WITH SQUARE
               </span>
             </button>
 

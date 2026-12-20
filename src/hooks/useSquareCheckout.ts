@@ -3,6 +3,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js";
 import type {
   CheckoutResponse,
   CheckoutStatusResponse,
+  KioskPaymentType,
 } from "../types/square";
 import { getRoundPriceCents } from "../lib/pricing";
 import { supabase } from "../utils/supabase";
@@ -26,12 +27,17 @@ interface CancelCheckoutResponse {
 }
 
 export interface UseSquareCheckoutResult {
-  startCheckout: (profileId: string, rounds: number) => Promise<void>;
+  startCheckout: (
+    profileId: string | null,
+    rounds: number,
+    mode?: KioskPaymentType,
+  ) => Promise<void>;
   cancelCheckout: () => Promise<void>;
   resetCheckout: () => void;
   status: SquareCheckoutStatus;
   errorMessage: string | null;
   checkoutId: string | null;
+  receiptCode: string | null;
   totalVisits: number | undefined;
   unclaimedVisitId: string | null;
   hasPlot: boolean | undefined;
@@ -154,6 +160,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
   const [status, setStatus] = useState<SquareCheckoutStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [checkoutId, setCheckoutId] = useState<string | null>(null);
+  const [receiptCode, setReceiptCode] = useState<string | null>(null);
   const [totalVisits, setTotalVisits] = useState<number | undefined>(undefined);
   const [unclaimedVisitId, setUnclaimedVisitId] = useState<string | null>(null);
   const [hasPlot, setHasPlot] = useState<boolean | undefined>(undefined);
@@ -235,6 +242,9 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
         return;
       }
 
+      if (statusData?.receiptCode) {
+        setReceiptCode(statusData.receiptCode);
+      }
       setTotalVisits(statusData?.totalVisits);
       setUnclaimedVisitId(statusData?.unclaimedVisitId ?? null);
       setHasPlot(statusData?.hasPlot);
@@ -264,7 +274,11 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
   );
 
   const startCheckout = useCallback(
-    async (profileId: string, rounds: number) => {
+    async (
+      profileId: string | null,
+      rounds: number,
+      mode?: KioskPaymentType,
+    ) => {
       cleanupListeners();
       const attemptId = ++attemptIdRef.current;
       settledRef.current = false;
@@ -272,10 +286,13 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       activeCheckoutIdRef.current = null;
       isPollingStatusRef.current = false;
 
+      const resolvedMode: KioskPaymentType =
+        mode ?? (profileId ? "visit" : "quick_round");
       const resolvedStation = resolveStationCode();
       setStationCode(resolvedStation);
 
       setCheckoutId(null);
+      setReceiptCode(null);
       setErrorMessage(null);
       setTotalVisits(undefined);
       setUnclaimedVisitId(null);
@@ -288,7 +305,8 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            profileId,
+            ...(resolvedMode === "visit" && profileId ? { profileId } : {}),
+            mode: resolvedMode,
             stationCode: resolvedStation,
             rounds,
           }),
@@ -354,6 +372,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
       const createdCheckoutId = checkoutData.checkoutId;
       activeCheckoutIdRef.current = createdCheckoutId;
       setCheckoutId(createdCheckoutId);
+      setReceiptCode(checkoutData.receiptCode ?? null);
 
       const initialStatus = checkoutData.status?.toUpperCase();
       if (initialStatus === "COMPLETED") {
@@ -507,6 +526,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
     cleanupListeners();
 
     setCheckoutId(null);
+    setReceiptCode(null);
     setErrorMessage(null);
     setTotalVisits(undefined);
     setUnclaimedVisitId(null);
@@ -521,6 +541,7 @@ export function useSquareCheckout(): UseSquareCheckoutResult {
     status,
     errorMessage,
     checkoutId,
+    receiptCode,
     totalVisits,
     unclaimedVisitId,
     hasPlot,

@@ -21,7 +21,7 @@ export async function GET(request: Request): Promise<Response> {
     const { data: payment, error: fetchError } = await supabaseAdmin
       .from('kiosk_payments')
       .select(
-        'id, profile_id, status, cancel_reason, amount_cents, rounds_purchased, credited_to_homestead, created_at',
+        'id, profile_id, payment_type, idempotency_key, status, cancel_reason, amount_cents, rounds_purchased, credited_to_homestead, created_at',
       )
       .eq('square_checkout_id', checkoutId)
       .maybeSingle();
@@ -149,7 +149,7 @@ export async function GET(request: Request): Promise<Response> {
     let hasPlot: boolean | undefined;
     let unclaimedVisitId: string | null | undefined;
 
-    if (status === 'COMPLETED') {
+    if (status === 'COMPLETED' && payment.profile_id) {
       const { count, error: countError } = await supabaseAdmin
         .from('visits')
         .select('*', { count: 'exact', head: true })
@@ -193,6 +193,13 @@ export async function GET(request: Request): Promise<Response> {
       }
     }
 
+    const isQuickRound =
+      payment.payment_type === 'quick_round' || !payment.profile_id;
+    const receiptCode =
+      isQuickRound && typeof payment.idempotency_key === 'string'
+        ? payment.idempotency_key.replace(/-/g, '').slice(0, 5).toUpperCase()
+        : undefined;
+
     return Response.json(
       {
         checkoutId,
@@ -203,7 +210,8 @@ export async function GET(request: Request): Promise<Response> {
         roundsPurchased: payment.rounds_purchased,
         credited: creditedToHomestead,
         creditedToHomestead,
-        ...(status === 'COMPLETED'
+        ...(receiptCode ? { receiptCode } : {}),
+        ...(status === 'COMPLETED' && payment.profile_id
           ? { totalVisits, hasPlot, unclaimedVisitId }
           : {}),
       },

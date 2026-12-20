@@ -1,5 +1,7 @@
 export type SquareEnvironmentMode = 'sandbox' | 'production';
 
+export type KioskPaymentType = 'visit' | 'quick_round';
+
 export type KioskStationPairingStatus =
   | 'UNPAIRED'
   | 'PENDING'
@@ -31,7 +33,8 @@ export interface KioskStation {
 
 export interface KioskPayment {
   id: string;
-  profile_id: string;
+  profile_id: string | null;
+  payment_type?: KioskPaymentType;
   station_code: string;
   idempotency_key: string;
   square_checkout_id: string | null;
@@ -60,6 +63,7 @@ export interface CheckoutResponse {
   paymentId: string;
   status: string;
   amountCents: number;
+  receiptCode?: string;
 }
 
 export interface CheckoutStatusResponse {
@@ -71,6 +75,7 @@ export interface CheckoutStatusResponse {
   roundsPurchased: number;
   credited?: boolean;
   creditedToHomestead: boolean;
+  receiptCode?: string;
   totalVisits?: number;
   unclaimedVisitId?: string | null;
   hasPlot?: boolean;

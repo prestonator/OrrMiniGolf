@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useKioskStore } from "../../../store/useKioskStore";
@@ -12,14 +12,6 @@ export interface PaymentProps {
 }
 
 export default function Payment({ mode = "quick-round" }: PaymentProps) {
-  const [paymentStatus, setPaymentStatus] = useState<"idle" | "success">(
-    "idle",
-  );
-  const [receiptCode, setReceiptCode] = useState<string>("");
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const paymentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const paymentCancelledRef = useRef(false);
   const invalidatedCheckoutRef = useRef<string | null>(null);
 
   const location = useLocation();
@@ -39,6 +31,7 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     status: checkoutStatus,
     errorMessage,
     checkoutId,
+    receiptCode,
     totalVisits,
     unclaimedVisitId,
     hasPlot,
@@ -49,16 +42,6 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     setTimerPaused(true);
     return () => setTimerPaused(false);
   }, [setTimerPaused]);
-
-  useEffect(() => {
-    return () => {
-      paymentCancelledRef.current = true;
-      if (paymentTimerRef.current) {
-        clearTimeout(paymentTimerRef.current);
-        paymentTimerRef.current = null;
-      }
-    };
-  }, []);
 
   useEffect(() => {
     if (mode === "visit" && !session?.pioneerId) {
@@ -100,51 +83,28 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     navigate,
   ]);
 
-  // Quick-round simulated receipt flow (keeps QuickRoundCheckout functional without touching it).
-  const handleSimulateQuickRoundPayment = (_quantity: number) => {
-    if (paymentTimerRef.current) {
-      clearTimeout(paymentTimerRef.current);
-      paymentTimerRef.current = null;
-    }
-    paymentCancelledRef.current = false;
-    setIsProcessing(true);
-    paymentTimerRef.current = setTimeout(() => {
-      paymentTimerRef.current = null;
-      if (paymentCancelledRef.current) return;
-      setIsProcessing(false);
-      const code = Math.random().toString(36).substring(2, 7).toUpperCase();
-      setReceiptCode(code);
-      setPaymentStatus("success");
-    }, 1500);
-  };
-
   useEffect(() => {
-    if (mode !== "visit" && paymentStatus === "success") {
+    if (mode !== "visit" && checkoutStatus === "completed") {
       const timer = setTimeout(() => {
         navigate("/");
       }, 30000);
       return () => clearTimeout(timer);
     }
-  }, [mode, paymentStatus, navigate]);
+  }, [mode, checkoutStatus, navigate]);
 
   const handleStartVisitPayment = (rounds: number) => {
     if (!session?.pioneerId) {
       navigate("/");
       return;
     }
-    void startCheckout(session.pioneerId, rounds);
+    void startCheckout(session.pioneerId, rounds, "visit");
   };
 
-  const handleCancelQuickRoundPayment = () => {
-    paymentCancelledRef.current = true;
-    if (paymentTimerRef.current) {
-      clearTimeout(paymentTimerRef.current);
-      paymentTimerRef.current = null;
-    }
-    setIsProcessing(false);
+  const handleStartQuickRoundPayment = (rounds: number) => {
+    void startCheckout(null, rounds, "quick_round");
   };
 
-  const handleCancelVisit = () => {
+  const handleCancel = () => {
     if (
       checkoutStatus === "creating" ||
       checkoutStatus === "waiting_terminal"
@@ -156,14 +116,8 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
     navigate("/");
   };
 
-  const handleCancelQuickRound = () => {
-    paymentCancelledRef.current = true;
-    if (paymentTimerRef.current) {
-      clearTimeout(paymentTimerRef.current);
-      paymentTimerRef.current = null;
-    }
-    navigate("/");
-  };
+  const resolvedReceiptCode =
+    receiptCode ?? (checkoutId ? checkoutId.slice(-5).toUpperCase() : "");
 
   return (
     <PaymentLayout isProcessing={false}>
@@ -180,16 +134,18 @@ export default function Payment({ mode = "quick-round" }: PaymentProps) {
           onStartPayment={handleStartVisitPayment}
           onCancelPayment={() => void cancelCheckout()}
           onReset={resetCheckout}
-          onCancel={handleCancelVisit}
+          onCancel={handleCancel}
         />
       ) : (
         <QuickRoundCheckout
-          paymentStatus={paymentStatus}
-          receiptCode={receiptCode}
-          isProcessing={isProcessing}
-          onSimulatePayment={handleSimulateQuickRoundPayment}
-          onCancel={handleCancelQuickRound}
-          onCancelPayment={handleCancelQuickRoundPayment}
+          status={checkoutStatus}
+          unitPriceCents={unitPriceCents}
+          receiptCode={resolvedReceiptCode}
+          errorMessage={errorMessage}
+          onStartPayment={handleStartQuickRoundPayment}
+          onCancelPayment={() => void cancelCheckout()}
+          onReset={resetCheckout}
+          onCancel={handleCancel}
         />
       )}
     </PaymentLayout>

@@ -24,12 +24,25 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ error: 'Invalid JSON request body.' }, { status: 400 });
   }
 
+  const rawMode = body.mode;
+  let mode: 'visit' | 'quick_round';
+  if (rawMode === undefined || rawMode === null) {
+    mode = 'visit';
+  } else if (rawMode === 'visit' || rawMode === 'quick_round') {
+    mode = rawMode;
+  } else {
+    return Response.json(
+      { error: 'mode must be either "visit" or "quick_round".' },
+      { status: 400 },
+    );
+  }
+
   const profileId = typeof body.profileId === 'string' ? body.profileId.trim() : '';
   const stationCode =
     typeof body.stationCode === 'string' ? body.stationCode.trim() : '';
   const rounds = body.rounds;
 
-  if (!profileId || !UUID_REGEX.test(profileId)) {
+  if (mode === 'visit' && (!profileId || !UUID_REGEX.test(profileId))) {
     return Response.json(
       { error: 'profileId must be a valid non-empty UUID.' },
       { status: 400 },
@@ -56,19 +69,21 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const { data: profile, error: profileError } = await supabaseAdmin
-      .from('profiles')
-      .select('id')
-      .eq('id', profileId)
-      .maybeSingle();
+    if (mode === 'visit') {
+      const { data: profile, error: profileError } = await supabaseAdmin
+        .from('profiles')
+        .select('id')
+        .eq('id', profileId)
+        .maybeSingle();
 
-    if (profileError) {
-      console.error('Failed to look up profile:', profileError);
-      return Response.json({ error: 'Failed to verify profile.' }, { status: 500 });
-    }
+      if (profileError) {
+        console.error('Failed to look up profile:', profileError);
+        return Response.json({ error: 'Failed to verify profile.' }, { status: 500 });
+      }
 
-    if (!profile) {
-      return Response.json({ error: 'Profile not found.' }, { status: 404 });
+      if (!profile) {
+        return Response.json({ error: 'Profile not found.' }, { status: 404 });
+      }
     }
 
     const { data: station, error: stationError } = await supabaseAdmin
@@ -102,6 +117,10 @@ export async function POST(request: Request): Promise<Response> {
     const unitPriceCents = resolveUnitPriceCents();
     const amountCents = unitPriceCents * rounds;
     const idempotencyKey = randomUUID();
+    const receiptCode =
+      mode === 'quick_round'
+        ? idempotencyKey.replace(/-/g, '').slice(0, 5).toUpperCase()
+        : undefined;
 
     const client = getSquareClient();
     const squareResponse = await client.terminal.checkouts.create({
@@ -111,8 +130,11 @@ export async function POST(request: Request): Promise<Response> {
           amount: BigInt(amountCents),
           currency: 'USD',
         },
-        referenceId: profileId,
-        note: `Homestead Mini-Golf - ${rounds} round(s)`,
+        referenceId: mode === 'quick_round' ? `QUICK-${receiptCode}` : profileId,
+        note:
+          mode === 'quick_round'
+            ? `Quick Round Mini-Golf - ${rounds} round(s) (Receipt ${receiptCode})`
+            : `Homestead Mini-Golf - ${rounds} round(s)`,
         deviceOptions: {
           deviceId: station.square_device_id,
           skipReceiptScreen: true,
@@ -145,7 +167,8 @@ export async function POST(request: Request): Promise<Response> {
     const { data: inserted, error: insertError } = await supabaseAdmin
       .from('kiosk_payments')
       .insert({
-        profile_id: profileId,
+        profile_id: mode === 'quick_round' ? null : profileId,
+        payment_type: mode,
         station_code: stationCode,
         idempotency_key: idempotencyKey,
         square_checkout_id: checkoutId,
@@ -170,6 +193,7 @@ export async function POST(request: Request): Promise<Response> {
         paymentId: inserted.id,
         status: checkout.status || 'PENDING',
         amountCents,
+        ...(receiptCode ? { receiptCode } : {}),
       },
       { status: 200 },
     );
