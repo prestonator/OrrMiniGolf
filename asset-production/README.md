@@ -1,5 +1,9 @@
 # Blender asset production
 
+## Read-only asset audit
+
+See [findings and prioritized roadmap](audit/findings.md), [measured inventory](audit/technical-inventory.md), and [interactive contact sheet](audit/contact-sheet.html). The audit covers all 13 local GLB/blend files, including ignored build/test outputs, and provides individual previews of all 33 current homestead meshes. `audit/source-integrity.json` records unchanged source hashes. No production changes were made.
+
 ## Homestead planning copy
 
 `homestead-planning/homestead-review.blend` contains the imported production GLB's editable meshes and materials, with separate `Homestead - imported source` and `Review rig - cameras and lights` collections. No model geometry or materials were changed. Open `homestead-planning/index.html` for seven site views and three close-ups of the buildings and yard. Views use Blender coordinates (Z up), rather than assuming which side is the front. The JSON report records the object inventory and matching source hashes.

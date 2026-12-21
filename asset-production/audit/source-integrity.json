@@ -1,0 +1,67 @@
+[
+  {
+    "path": "public/homestead.glb",
+    "sha256": "5a75e29aa42a45870be8f72b14218422c9f2f5d1f3821387691fdf8fbff4901b",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/homestead-planning/homestead-review.blend",
+    "sha256": "3f78be17bdcb90394ae70fe496b607ed65df95d57d5a0027d367645c62b51f9e",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/homestead-review/homestead-review.blend",
+    "sha256": "2fd296ddbdc7bc916ee230a194b231fa8f52d32172085ce17375361b256bdd75",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175446-ff3825f0/test-asset.blend",
+    "sha256": "1506d0f7d9b10172cee8128ad4be2badb6ae169f63f1d8b14ede56f1f27f0982",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175446-ff3825f0/test-asset.glb",
+    "sha256": "601642ae23f15a5375d785cae777ad539f7fffc7e31eaa0b9b3ae59496452ed2",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175446-ff3825f0/test-source.glb",
+    "sha256": "ba7ba2d878bcc9b80d68e63a609da878ca2a224a070f021771f21e53fec5b69a",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175518-d848d850/test-asset.blend",
+    "sha256": "466cde7c165433010938ea56820f7338f7c36343ca642de6be9c086f839b579a",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175518-d848d850/test-asset.glb",
+    "sha256": "e13acce0fab463cc15494716824e38c3ddf2aeae5338d622178201fc1e81fa0d",
+    "unchanged": true
+  },
+  {
+    "path": "asset-production/test-output/test-20261220-175518-d848d850/test-source.glb",
+    "sha256": "7262cd51e59302fff4fb2e685d834e1a07100de48dd78a00009bd0250b96c737",
+    "unchanged": true
+  },
+  {
+    "path": "dist/homestead-final-transformed.glb",
+    "sha256": "5a75e29aa42a45870be8f72b14218422c9f2f5d1f3821387691fdf8fbff4901b",
+    "unchanged": true
+  },
+  {
+    "path": "dist/homestead-final.glb",
+    "sha256": "58cba51cc419411c75004794eba83ea71fc1a9805c08f09381539acaf6802470",
+    "unchanged": true
+  },
+  {
+    "path": "dist/homestead.glb",
+    "sha256": "637d2aef0205048d5c680ec57647685c5e696b6b001d1cebad1a07cf7c98840c",
+    "unchanged": true
+  },
+  {
+    "path": "dist/homestead2.glb",
+    "sha256": "da3aed8c2f31f93cf1b039e8dd7fdfef26be256ec52f96b16868b899abaac948",
+    "unchanged": true
+  }
+]
