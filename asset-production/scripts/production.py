@@ -130,7 +130,7 @@ def validate(obj, row, tolerance=.0005):
     return len(obj.data.loop_triangles)
 
 
-def export_candidate(obj, row, path):
+def export_candidate(obj, row, path, *, position_bits=16):
     """Export one opaque, prepared mesh without altering its geometry."""
     path = Path(path).resolve()
     if ROOT not in path.parents or path.exists() or path.suffix != '.glb':
@@ -142,7 +142,7 @@ def export_candidate(obj, row, path):
     bpy.context.view_layer.objects.active = obj
     bpy.ops.export_scene.gltf(filepath=str(path), use_selection=True,
         export_format='GLB', export_image_format='JPEG', export_jpeg_quality=86,
-        export_draco_mesh_compression_enable=True, export_draco_position_quantization=16,
+        export_draco_mesh_compression_enable=True, export_draco_position_quantization=position_bits,
         export_draco_texcoord_quantization=14)
     if not path.is_file():
         raise RuntimeError('GLB export failed')

@@ -28,12 +28,15 @@ def assemble():
     paths = [ART / "barn-v1/barn.glb"] + [
         ART / "buildings-review" / (name + ".glb")
         for name in ("farmhouse", "Hen_House", "Washroom", "Out_Door", "Storage_Shed")
+    ] + [
+        ART / "yard-review" / (name + ".glb")
+        for name in ("Fence", "Road", "Gates", "Wooden_Platforms", "Hitching_Posts")
     ]
     for path in paths:
         doc, views = read(path)
         for node in doc["nodes"]:
             name = node["name"]
-            if name != "Storage_Shed" and name not in sources:
+            if name not in {"Storage_Shed", "Gates", "Wooden_Platforms", "Hitching_Posts"} and name not in sources:
                 raise ValueError(name)
             sources[name] = doc, views, node
 
@@ -64,6 +67,8 @@ def assemble():
         # Keep the original shared palettes separate from the new building atlas.
         mat = doc["materials"][primitive["material"]]
         key = mat["name"] if doc is base else "Homestead_Timber"
+        if name == "Road":
+            key = "Yard_Earth"
         if key not in materials:
             materials[key] = len(live["materials"])
             pbr = mat["pbrMetallicRoughness"]

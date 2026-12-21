@@ -100,7 +100,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved for live assembly",
       "scope": "Partial rebuild P1: wheel ruts, uneven shoulders, believable access; preserve required routes.",
       "materials": [
         "Ground_Material"
@@ -136,7 +136,23 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-26-Road.png"
+      "baseline_preview": "audit/previews/object-26-Road.png",
+      "candidate": {
+        "master": "yard-review/Road.blend",
+        "glb": "yard-review/Road.glb",
+        "preview": "yard-review/Road-after.png",
+        "triangles": 18,
+        "bytes": 139220,
+        "before": "yard-review/Road-before.png",
+        "texture": [
+          1024,
+          768
+        ],
+        "runtimeMaterial": "Yard_Earth",
+        "positionBits": 19,
+        "validation": "Blender reimport and packed master verified. Browser pending.",
+        "triangleDelta": 0
+      }
     },
     {
       "id": "Sand_Stone",
@@ -926,7 +942,7 @@
       "stage": 15,
       "reveal": "DropDown",
       "batch": 2,
-      "status": "planned revision",
+      "status": "approved for live assembly",
       "scope": "Partial rebuild P1: modular authoring sections, purposeful gates and wear; preserve export grouping initially.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -962,7 +978,23 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-03-Fence.png"
+      "baseline_preview": "audit/previews/object-03-Fence.png",
+      "candidate": {
+        "master": "yard-review/Fence.blend",
+        "glb": "yard-review/Fence.glb",
+        "preview": "yard-review/Fence-after.png",
+        "triangles": 2916,
+        "bytes": 174332,
+        "before": "yard-review/Fence-before.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "runtimeMaterial": "Homestead_Timber",
+        "positionBits": 16,
+        "validation": "Blender reimport and packed master verified. Browser pending.",
+        "triangleDelta": 2142
+      }
     },
     {
       "id": "Water_Basket",
@@ -1614,6 +1646,168 @@
         "compression": "Draco 16/14, JPEG 86",
         "validation": "Blender round trip passed. Browser pending."
       }
+    },
+    {
+      "id": "Gates",
+      "stage": 15,
+      "bounds_min": [
+        -0.6200000047683716,
+        -19.381999969482422,
+        0.22200000286102295
+      ],
+      "bounds_max": [
+        27.18000030517578,
+        1.934499979019165,
+        1.1859999895095825
+      ],
+      "dimensions_world": [
+        27.80000114440918,
+        21.316499710083008,
+        0.9639999866485596
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Timber"
+      ],
+      "name": "Gates",
+      "status": "approved for live assembly",
+      "candidate": {
+        "master": "yard-review/Gates.blend",
+        "glb": "yard-review/Gates.glb",
+        "preview": "yard-review/Gates-after.png",
+        "triangles": 744,
+        "bytes": 161304,
+        "before": "yard-review/Gates-before.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "runtimeMaterial": "Homestead_Timber",
+        "positionBits": 16,
+        "validation": "Blender reimport and packed master verified. Browser pending."
+      }
+    },
+    {
+      "id": "Hitching_Posts",
+      "stage": 21,
+      "bounds_min": [
+        -12.640000343322754,
+        -18.59149932861328,
+        0.11485772579908371
+      ],
+      "bounds_max": [
+        -8.880000114440918,
+        -18.243000030517578,
+        1.7200000286102295
+      ],
+      "dimensions_world": [
+        3.760000228881836,
+        0.3484992980957031,
+        1.60514235496521
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Timber"
+      ],
+      "name": "Hitching Posts",
+      "status": "approved for live assembly",
+      "candidate": {
+        "master": "yard-review/Hitching_Posts.blend",
+        "glb": "yard-review/Hitching_Posts.glb",
+        "preview": "yard-review/Hitching_Posts-after.png",
+        "triangles": 384,
+        "bytes": 160128,
+        "before": "yard-review/Hitching_Posts-before.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "runtimeMaterial": "Homestead_Timber",
+        "positionBits": 16,
+        "validation": "Blender reimport and packed master verified. Browser pending."
+      }
+    },
+    {
+      "id": "Wooden_Platforms",
+      "stage": 20,
+      "bounds_min": [
+        -9.380000114440918,
+        -29.05099868774414,
+        0.08399999886751175
+      ],
+      "bounds_max": [
+        7.550000190734863,
+        11.199999809265137,
+        0.30399999022483826
+      ],
+      "dimensions_world": [
+        16.93000030517578,
+        40.250999450683594,
+        0.2199999988079071
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Timber"
+      ],
+      "name": "Wooden Platforms",
+      "status": "approved for live assembly",
+      "candidate": {
+        "master": "yard-review/Wooden_Platforms.blend",
+        "glb": "yard-review/Wooden_Platforms.glb",
+        "preview": "yard-review/Wooden_Platforms-after.png",
+        "triangles": 708,
+        "bytes": 160812,
+        "before": "yard-review/Wooden_Platforms-before.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "runtimeMaterial": "Homestead_Timber",
+        "positionBits": 16,
+        "validation": "Blender reimport and packed master verified. Browser pending."
+      }
     }
   ],
   "buildingsReview": {
@@ -1631,5 +1825,13 @@
       "triangles": 5364
     },
     "integration": "Standalone candidates. Bind their own materials to avoid changing other users of shared source materials."
+  },
+  "yardReview": {
+    "generator": "scripts/yard.py",
+    "comparison": "yard-review/comparison.png",
+    "source": "../public/homestead-live.glb",
+    "opening": "yard-review/opening-after.png",
+    "settled": "yard-review/settled-after.png",
+    "integration": "Included in homestead-live.glb. Road uses Yard_Earth. Fence and gates share stage 15, platforms stage 20, hitching posts stage 21. All four use Homestead_Timber."
   }
 }

@@ -1,0 +1,212 @@
+{
+  "Fence": {
+    "id": "Fence",
+    "stage": 15,
+    "bounds_min": [
+      -16.041948318481445,
+      -23.801420211791992,
+      0.11485772579908371
+    ],
+    "bounds_max": [
+      38.46287155151367,
+      22.129940032958984,
+      1.2526758909225464
+    ],
+    "dimensions_world": [
+      54.50482177734375,
+      45.931358337402344,
+      1.1378182172775269
+    ],
+    "origin_world": [
+      0.000034332275390625,
+      -0.0000782012939453125,
+      -0.000002384185791015625
+    ],
+    "rotation_world_degrees": [
+      90.0000161648565,
+      0,
+      0
+    ],
+    "scale_world": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ],
+    "triangles": 2916,
+    "bytes": 174332,
+    "glb": "yard-review/Fence.glb",
+    "master": "yard-review/Fence.blend",
+    "preview": "yard-review/Fence-after.png"
+  },
+  "Gates": {
+    "id": "Gates",
+    "stage": 15,
+    "bounds_min": [
+      -0.6200000047683716,
+      -19.381999969482422,
+      0.22200000286102295
+    ],
+    "bounds_max": [
+      27.18000030517578,
+      1.934499979019165,
+      1.1859999895095825
+    ],
+    "dimensions_world": [
+      27.80000114440918,
+      21.316499710083008,
+      0.9639999866485596
+    ],
+    "origin_world": [
+      0.000034332275390625,
+      -0.0000782012939453125,
+      -0.000002384185791015625
+    ],
+    "rotation_world_degrees": [
+      90.0000161648565,
+      0,
+      0
+    ],
+    "scale_world": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "materials": [
+      "Homestead_Timber"
+    ],
+    "triangles": 744,
+    "bytes": 161304,
+    "glb": "yard-review/Gates.glb",
+    "master": "yard-review/Gates.blend",
+    "preview": "yard-review/Gates-after.png"
+  },
+  "Hitching_Posts": {
+    "id": "Hitching_Posts",
+    "stage": 21,
+    "bounds_min": [
+      -12.640000343322754,
+      -18.59149932861328,
+      0.11485772579908371
+    ],
+    "bounds_max": [
+      -8.880000114440918,
+      -18.243000030517578,
+      1.7200000286102295
+    ],
+    "dimensions_world": [
+      3.760000228881836,
+      0.3484992980957031,
+      1.60514235496521
+    ],
+    "origin_world": [
+      0.000034332275390625,
+      -0.0000782012939453125,
+      -0.000002384185791015625
+    ],
+    "rotation_world_degrees": [
+      90.0000161648565,
+      0,
+      0
+    ],
+    "scale_world": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "materials": [
+      "Homestead_Timber"
+    ],
+    "triangles": 384,
+    "bytes": 160128,
+    "glb": "yard-review/Hitching_Posts.glb",
+    "master": "yard-review/Hitching_Posts.blend",
+    "preview": "yard-review/Hitching_Posts-after.png"
+  },
+  "Road": {
+    "id": "Road",
+    "stage": 1,
+    "bounds_min": [
+      -183.28131103515625,
+      -34.13371276855469,
+      -0.000012734381925838534
+    ],
+    "bounds_max": [
+      86.72297668457031,
+      -10.582708358764648,
+      -0.000005599691121460637
+    ],
+    "dimensions_world": [
+      270.0042724609375,
+      23.55100440979004,
+      0.000007134690804377897
+    ],
+    "origin_world": [
+      0.000034332275390625,
+      -0.0000782012939453125,
+      -0.000002384185791015625
+    ],
+    "rotation_world_degrees": [
+      90.0000161648565,
+      0,
+      0
+    ],
+    "scale_world": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "materials": [
+      "Ground_Material"
+    ],
+    "triangles": 18,
+    "bytes": 139220,
+    "glb": "yard-review/Road.glb",
+    "master": "yard-review/Road.blend",
+    "preview": "yard-review/Road-after.png"
+  },
+  "Wooden_Platforms": {
+    "id": "Wooden_Platforms",
+    "stage": 20,
+    "bounds_min": [
+      -9.380000114440918,
+      -29.05099868774414,
+      0.08399999886751175
+    ],
+    "bounds_max": [
+      7.550000190734863,
+      11.199999809265137,
+      0.30399999022483826
+    ],
+    "dimensions_world": [
+      16.93000030517578,
+      40.250999450683594,
+      0.2199999988079071
+    ],
+    "origin_world": [
+      0.000034332275390625,
+      -0.0000782012939453125,
+      -0.000002384185791015625
+    ],
+    "rotation_world_degrees": [
+      90.0000161648565,
+      0,
+      0
+    ],
+    "scale_world": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "materials": [
+      "Homestead_Timber"
+    ],
+    "triangles": 708,
+    "bytes": 160812,
+    "glb": "yard-review/Wooden_Platforms.glb",
+    "master": "yard-review/Wooden_Platforms.blend",
+    "preview": "yard-review/Wooden_Platforms-after.png"
+  }
+}

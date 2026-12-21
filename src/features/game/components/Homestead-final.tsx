@@ -35,6 +35,9 @@ type GLTFResult = GLTF & {
     Tent: THREE.Mesh;
     Cut_Tree: THREE.Mesh;
     Fence: THREE.Mesh;
+    Gates: THREE.Mesh;
+    Wooden_Platforms: THREE.Mesh;
+    Hitching_Posts: THREE.Mesh;
     Out_Door: THREE.Mesh;
     Pant_Shirt_Hang: THREE.Mesh;
     Sand_Stone: THREE.Mesh;
@@ -49,6 +52,7 @@ type GLTFResult = GLTF & {
     ["Material.001"]: THREE.MeshStandardMaterial;
     Bonfire_Well_Material: THREE.MeshStandardMaterial;
     Homestead_Timber: THREE.MeshStandardMaterial;
+    Yard_Earth: THREE.MeshStandardMaterial;
     Ground_Material: THREE.MeshStandardMaterial;
     Horse_Material: THREE.MeshStandardMaterial;
     Plants_Grass_Fan_Material: THREE.MeshStandardMaterial;
@@ -117,7 +121,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           <mesh
             receiveShadow
             geometry={nodes.Road.geometry}
-            material={materials.Ground_Material}
+            material={materials.Yard_Earth}
           />
           <mesh
             castShadow
@@ -280,7 +284,13 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Fence.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Homestead_Timber}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Gates.geometry}
+            material={materials.Homestead_Timber}
           />
         </DropDownGroup>
 
@@ -329,6 +339,12 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           <mesh
             castShadow
             receiveShadow
+            geometry={nodes.Wooden_Platforms.geometry}
+            material={materials.Homestead_Timber}
+          />
+          <mesh
+            castShadow
+            receiveShadow
             geometry={nodes.Storage_Shed.geometry}
             material={materials.Homestead_Timber}
           />
@@ -342,6 +358,12 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
 
         {/* Stage 21: Horse & Wagon */}
         <PopInGroup stage={21} currentStage={currentStage}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Hitching_Posts.geometry}
+            material={materials.Homestead_Timber}
+          />
           <mesh
             castShadow
             receiveShadow
