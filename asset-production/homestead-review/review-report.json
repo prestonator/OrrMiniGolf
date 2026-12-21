@@ -1,0 +1,314 @@
+{
+  "source": "E:\\Code\\OrrMiniGolf\\public\\homestead.glb",
+  "source_sha256_before": "5a75e29aa42a45870be8f72b14218422c9f2f5d1f3821387691fdf8fbff4901b",
+  "source_sha256_after": "5a75e29aa42a45870be8f72b14218422c9f2f5d1f3821387691fdf8fbff4901b",
+  "blender_version": "5.3.1",
+  "blend_reopened": true,
+  "imported_mesh_count": 33,
+  "bounds_min": [
+    -186.1322479248047,
+    -58.56328201293945,
+    -19.1777286529541
+  ],
+  "bounds_max": [
+    86.72297668457031,
+    180.68592834472656,
+    10.41064739227295
+  ],
+  "views": [
+    {
+      "file": "01-quarter-positive-x-negative-y.png",
+      "label": "Quarter: +X / -Y"
+    },
+    {
+      "file": "02-quarter-negative-x-negative-y.png",
+      "label": "Quarter: -X / -Y"
+    },
+    {
+      "file": "03-quarter-negative-x-positive-y.png",
+      "label": "Quarter: -X / +Y"
+    },
+    {
+      "file": "04-quarter-positive-x-positive-y.png",
+      "label": "Quarter: +X / +Y"
+    },
+    {
+      "file": "05-elevation-negative-y.png",
+      "label": "Elevation: looking from -Y"
+    },
+    {
+      "file": "06-elevation-positive-x.png",
+      "label": "Elevation: looking from +X"
+    },
+    {
+      "file": "07-top.png",
+      "label": "Top: +Z (north on image is +Y)"
+    }
+  ],
+  "objects": [
+    {
+      "name": "House",
+      "vertices": 5896,
+      "polygons": 3824,
+      "materials": [
+        "House_Material"
+      ]
+    },
+    {
+      "name": "Tree6",
+      "vertices": 340,
+      "polygons": 128,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Hen",
+      "vertices": 14630,
+      "polygons": 7480,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "Horse",
+      "vertices": 17782,
+      "polygons": 10052,
+      "materials": [
+        "Horse_Material"
+      ]
+    },
+    {
+      "name": "Part",
+      "vertices": 2344,
+      "polygons": 2664,
+      "materials": [
+        "Tent_Hen_House_Material"
+      ]
+    },
+    {
+      "name": "Washroom",
+      "vertices": 1344,
+      "polygons": 832,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Water_Shower",
+      "vertices": 551,
+      "polygons": 524,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "Wood",
+      "vertices": 216,
+      "polygons": 108,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Fence",
+      "vertices": 1548,
+      "polygons": 774,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Grass",
+      "vertices": 2340,
+      "polygons": 1768,
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ]
+    },
+    {
+      "name": "Ground.001",
+      "vertices": 754,
+      "polygons": 876,
+      "materials": [
+        "Ground_Material"
+      ]
+    },
+    {
+      "name": "Out_Door",
+      "vertices": 278,
+      "polygons": 160,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Pitch_Fork",
+      "vertices": 9418,
+      "polygons": 3616,
+      "materials": [
+        "Tent_Hen_House_Material"
+      ]
+    },
+    {
+      "name": "Plant_Sand",
+      "vertices": 312,
+      "polygons": 424,
+      "materials": [
+        "Ground_Material"
+      ]
+    },
+    {
+      "name": "Sand_Stone",
+      "vertices": 952,
+      "polygons": 536,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "tree",
+      "vertices": 22378,
+      "polygons": 8160,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Cut_Tree",
+      "vertices": 1473,
+      "polygons": 792,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Bonfire",
+      "vertices": 1145,
+      "polygons": 1053,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "green",
+      "vertices": 765,
+      "polygons": 1408,
+      "materials": [
+        "Material.001"
+      ]
+    },
+    {
+      "name": "Hen_House",
+      "vertices": 2010,
+      "polygons": 1130,
+      "materials": [
+        "Tent_Hen_House_Material"
+      ]
+    },
+    {
+      "name": "Plants",
+      "vertices": 60131,
+      "polygons": 45540,
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ]
+    },
+    {
+      "name": "Tree",
+      "vertices": 8952,
+      "polygons": 3264,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Trolley",
+      "vertices": 2460,
+      "polygons": 1520,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "Farm_House",
+      "vertices": 864,
+      "polygons": 528,
+      "materials": [
+        "Farm_House_Material"
+      ]
+    },
+    {
+      "name": "House_Part",
+      "vertices": 186,
+      "polygons": 106,
+      "materials": [
+        "Ground_Material"
+      ]
+    },
+    {
+      "name": "Lamp",
+      "vertices": 902,
+      "polygons": 848,
+      "materials": [
+        "Tent_Hen_House_Material"
+      ]
+    },
+    {
+      "name": "Well",
+      "vertices": 2989,
+      "polygons": 3712,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "Road",
+      "vertices": 22,
+      "polygons": 18,
+      "materials": [
+        "Ground_Material"
+      ]
+    },
+    {
+      "name": "Water_Basket",
+      "vertices": 726,
+      "polygons": 404,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Big_Fan",
+      "vertices": 2614,
+      "polygons": 1802,
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ]
+    },
+    {
+      "name": "Pant_Shirt_Hang",
+      "vertices": 550,
+      "polygons": 548,
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ]
+    },
+    {
+      "name": "Shovel4",
+      "vertices": 2580,
+      "polygons": 3036,
+      "materials": [
+        "Bonfire_Well_Material"
+      ]
+    },
+    {
+      "name": "Tent",
+      "vertices": 3543,
+      "polygons": 2984,
+      "materials": [
+        "Tent_Hen_House_Material"
+      ]
+    }
+  ]
+}
