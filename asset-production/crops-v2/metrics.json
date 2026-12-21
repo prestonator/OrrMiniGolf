@@ -1,0 +1,278 @@
+[
+  {
+    "node": "Corn",
+    "stage": "seedling",
+    "triangles": 1136,
+    "bytes": 40888,
+    "bounds_min": [
+      10.182313690193059,
+      -13.606899600988072,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      12.483831624842523,
+      -10.476963785213362,
+      0.7963152096295054
+    ],
+    "dimensions": [
+      2.301517934649464,
+      3.1299358157747097,
+      0.4266883532201718
+    ],
+    "master": "crops-v2/Corn-seedling.blend",
+    "glb": "crops-v2/Corn-seedling.glb"
+  },
+  {
+    "node": "Wheat",
+    "stage": "seedling",
+    "triangles": 1485,
+    "bytes": 48508,
+    "bounds_min": [
+      6.193156796311646,
+      -13.953585096861506,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      8.958560269808888,
+      -10.179021338259231,
+      0.5909442109804834
+    ],
+    "dimensions": [
+      2.7654034734972424,
+      3.774563758602275,
+      0.22131735457114982
+    ],
+    "master": "crops-v2/Wheat-seedling.blend",
+    "glb": "crops-v2/Wheat-seedling.glb"
+  },
+  {
+    "node": "Vegetables",
+    "stage": "seedling",
+    "triangles": 1120,
+    "bytes": 39976,
+    "bounds_min": [
+      6.443157438095074,
+      -17.81409905705445,
+      0.3824729735219754
+    ],
+    "bounds_max": [
+      12.548340221879226,
+      -14.9312229704744,
+      0.6169000183342435
+    ],
+    "dimensions": [
+      6.1051827837841515,
+      2.8828760865800493,
+      0.23442704481226806
+    ],
+    "master": "crops-v2/Vegetables-seedling.blend",
+    "glb": "crops-v2/Vegetables-seedling.glb"
+  },
+  {
+    "node": "Plants",
+    "stage": "seedling",
+    "triangles": 3741,
+    "bytes": 76540,
+    "bounds_min": [
+      6.193156796311646,
+      -17.81409905705445,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      12.548340221879226,
+      -10.179021338259231,
+      0.7963152096295054
+    ],
+    "dimensions": [
+      6.35518342556758,
+      7.635077718795218,
+      0.4266883532201718
+    ],
+    "master": "crops-v2/Plants-seedling.blend",
+    "glb": "crops-v2/Plants-seedling.glb"
+  },
+  {
+    "node": "Corn",
+    "stage": "growing",
+    "triangles": 1808,
+    "bytes": 50656,
+    "bounds_min": [
+      9.816367263435728,
+      -13.958933791996065,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      12.833627359724442,
+      -10.10211631720466,
+      1.576842495260433
+    ],
+    "dimensions": [
+      3.017260096288714,
+      3.8568174747914057,
+      1.2072156388510993
+    ],
+    "master": "crops-v2/Corn-growing.blend",
+    "glb": "crops-v2/Corn-growing.glb"
+  },
+  {
+    "node": "Wheat",
+    "stage": "growing",
+    "triangles": 2475,
+    "bytes": 61260,
+    "bounds_min": [
+      6.162147742193764,
+      -13.991508652251978,
+      0.3678756058216095
+    ],
+    "bounds_max": [
+      8.98612844485102,
+      -10.165194098028193,
+      0.9595008234753137
+    ],
+    "dimensions": [
+      2.8239807026572565,
+      3.826314554223785,
+      0.5916252176537042
+    ],
+    "master": "crops-v2/Wheat-growing.blend",
+    "glb": "crops-v2/Wheat-growing.glb"
+  },
+  {
+    "node": "Vegetables",
+    "stage": "growing",
+    "triangles": 3864,
+    "bytes": 74488,
+    "bounds_min": [
+      6.318677340451427,
+      -17.861877681008345,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      12.606878594293999,
+      -14.83786358124148,
+      0.7789623129336707
+    ],
+    "dimensions": [
+      6.288201253842572,
+      3.0240140997668643,
+      0.40933545652433706
+    ],
+    "master": "crops-v2/Vegetables-growing.blend",
+    "glb": "crops-v2/Vegetables-growing.glb"
+  },
+  {
+    "node": "Plants",
+    "stage": "growing",
+    "triangles": 8147,
+    "bytes": 132232,
+    "bounds_min": [
+      6.162147742193764,
+      -17.861877681008345,
+      0.3678756058216095
+    ],
+    "bounds_max": [
+      12.833627359724442,
+      -10.10211631720466,
+      1.576842495260433
+    ],
+    "dimensions": [
+      6.671479617530678,
+      7.759761363803685,
+      1.2089668894388235
+    ],
+    "master": "crops-v2/Plants-growing.blend",
+    "glb": "crops-v2/Plants-growing.glb"
+  },
+  {
+    "node": "Corn",
+    "stage": "harvest",
+    "triangles": 4032,
+    "bytes": 83260,
+    "bounds_min": [
+      9.633824674221984,
+      -14.13193980203685,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      13.005534172058105,
+      -9.901650428771973,
+      2.3994145691394806
+    ],
+    "dimensions": [
+      3.3717094978361217,
+      4.230289373264878,
+      2.029787712730147
+    ],
+    "master": "crops-v2/Corn-harvest.blend",
+    "glb": "crops-v2/Corn-harvest.glb"
+  },
+  {
+    "node": "Wheat",
+    "stage": "harvest",
+    "triangles": 6105,
+    "bytes": 113660,
+    "bounds_min": [
+      6.004789352416992,
+      -14.16176447715402,
+      0.3678756058216095
+    ],
+    "bounds_max": [
+      9.148918093336306,
+      -10.007081823877522,
+      1.7262940902348172
+    ],
+    "dimensions": [
+      3.1441287409193137,
+      4.154682653276497,
+      1.3584184844132077
+    ],
+    "master": "crops-v2/Wheat-harvest.blend",
+    "glb": "crops-v2/Wheat-harvest.glb"
+  },
+  {
+    "node": "Vegetables",
+    "stage": "harvest",
+    "triangles": 4848,
+    "bytes": 89464,
+    "bounds_min": [
+      6.127865121573765,
+      -17.974088668823242,
+      0.3696268564093336
+    ],
+    "bounds_max": [
+      12.722886550060288,
+      -14.704407580167844,
+      1.0169430537479727
+    ],
+    "dimensions": [
+      6.595021428486523,
+      3.269681088655398,
+      0.647316197338639
+    ],
+    "master": "crops-v2/Vegetables-harvest.blend",
+    "glb": "crops-v2/Vegetables-harvest.glb"
+  },
+  {
+    "node": "Plants",
+    "stage": "harvest",
+    "triangles": 14985,
+    "bytes": 227432,
+    "bounds_min": [
+      6.004789352416992,
+      -17.974088668823242,
+      0.3678756058216095
+    ],
+    "bounds_max": [
+      13.005534172058105,
+      -9.901650428771973,
+      2.3994145691394806
+    ],
+    "dimensions": [
+      7.000744819641113,
+      8.07243824005127,
+      2.031538963317871
+    ],
+    "master": "crops-v2/Plants-harvest.blend",
+    "glb": "crops-v2/Plants-harvest.glb"
+  }
+]

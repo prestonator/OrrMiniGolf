@@ -898,7 +898,7 @@
       "stage": 14,
       "reveal": "PopIn",
       "batch": 2,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Partial rebuild P1: preserve visible crops, simplify repeated leaves, instance shared species; rough target 8–15k triangles subject to screenshots.",
       "materials": [
         "Plants_Grass_Fan_Material"
@@ -934,7 +934,144 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-19-Plants.png"
+      "baseline_preview": "audit/previews/object-19-Plants.png",
+      "candidate": {
+        "node": "Plants",
+        "triangles": 14985,
+        "bytes": 227432,
+        "bounds_min": [
+          6.004789352416992,
+          -17.974088668823242,
+          0.3678756058216095
+        ],
+        "bounds_max": [
+          13.005534172058105,
+          -9.901650428771973,
+          2.3994145691394806
+        ],
+        "dimensions": [
+          7.000744819641113,
+          8.07243824005127,
+          2.031538963317871
+        ],
+        "master": "crops-v2/Plants-harvest.blend",
+        "glb": "crops-v2/Plants-harvest.glb",
+        "generator": "scripts/crops.py",
+        "review": "crops-v2/README.md",
+        "comparison": "crops-v2/comparison.png",
+        "opening": "crops-v2/opening-harvest.png",
+        "settled": "crops-v2/settled-harvest.png",
+        "texture": "crops-v2/garden.png",
+        "texturePixels": [
+          256,
+          768
+        ],
+        "rgba8BytesBeforeMipmaps": 786432,
+        "primitives": 1,
+        "compression": "Draco 16-bit positions / 14-bit UVs, JPEG 86",
+        "integration": "Stage 14 PopIn. Use a dedicated crop material when merging. Keep Grass and Big_Fan on the original shared material. Growth swaps are unassigned.",
+        "variants": [
+          {
+            "node": "Corn",
+            "growth": "seedling",
+            "master": "crops-v2/Corn-seedling.blend",
+            "glb": "crops-v2/Corn-seedling.glb",
+            "triangles": 1136,
+            "bytes": 40888
+          },
+          {
+            "node": "Wheat",
+            "growth": "seedling",
+            "master": "crops-v2/Wheat-seedling.blend",
+            "glb": "crops-v2/Wheat-seedling.glb",
+            "triangles": 1485,
+            "bytes": 48508
+          },
+          {
+            "node": "Vegetables",
+            "growth": "seedling",
+            "master": "crops-v2/Vegetables-seedling.blend",
+            "glb": "crops-v2/Vegetables-seedling.glb",
+            "triangles": 1120,
+            "bytes": 39976
+          },
+          {
+            "node": "Plants",
+            "growth": "seedling",
+            "master": "crops-v2/Plants-seedling.blend",
+            "glb": "crops-v2/Plants-seedling.glb",
+            "triangles": 3741,
+            "bytes": 76540
+          },
+          {
+            "node": "Corn",
+            "growth": "growing",
+            "master": "crops-v2/Corn-growing.blend",
+            "glb": "crops-v2/Corn-growing.glb",
+            "triangles": 1808,
+            "bytes": 50656
+          },
+          {
+            "node": "Wheat",
+            "growth": "growing",
+            "master": "crops-v2/Wheat-growing.blend",
+            "glb": "crops-v2/Wheat-growing.glb",
+            "triangles": 2475,
+            "bytes": 61260
+          },
+          {
+            "node": "Vegetables",
+            "growth": "growing",
+            "master": "crops-v2/Vegetables-growing.blend",
+            "glb": "crops-v2/Vegetables-growing.glb",
+            "triangles": 3864,
+            "bytes": 74488
+          },
+          {
+            "node": "Plants",
+            "growth": "growing",
+            "master": "crops-v2/Plants-growing.blend",
+            "glb": "crops-v2/Plants-growing.glb",
+            "triangles": 8147,
+            "bytes": 132232
+          },
+          {
+            "node": "Corn",
+            "growth": "harvest",
+            "master": "crops-v2/Corn-harvest.blend",
+            "glb": "crops-v2/Corn-harvest.glb",
+            "triangles": 4032,
+            "bytes": 83260
+          },
+          {
+            "node": "Wheat",
+            "growth": "harvest",
+            "master": "crops-v2/Wheat-harvest.blend",
+            "glb": "crops-v2/Wheat-harvest.glb",
+            "triangles": 6105,
+            "bytes": 113660
+          },
+          {
+            "node": "Vegetables",
+            "growth": "harvest",
+            "master": "crops-v2/Vegetables-harvest.blend",
+            "glb": "crops-v2/Vegetables-harvest.glb",
+            "triangles": 4848,
+            "bytes": 89464
+          },
+          {
+            "node": "Plants",
+            "growth": "harvest",
+            "master": "crops-v2/Plants-harvest.blend",
+            "glb": "crops-v2/Plants-harvest.glb",
+            "triangles": 14985,
+            "bytes": 227432
+          }
+        ],
+        "measurements": "crops-v2/metrics.json",
+        "validation": "Blender reimport and Three.js geometry passed. All 12 GLBs loaded in browser. Mature crop reveal verified at stage 14 in isolated component. Device frame time unverified.",
+        "growth": "harvest"
+      }
     },
     {
       "id": "Fence",
