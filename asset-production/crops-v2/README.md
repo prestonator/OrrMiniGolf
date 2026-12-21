@@ -32,4 +32,8 @@ The approved opaque shader retains roughness .83. A new [256 × 768 atlas](garde
 
 All 12 single-primitive exports were reimported and checked for geometry, UVs, textures and transforms. Renders use the combined compressed GLBs in the live scene with planning lights. The Three.js geometry check applied the app's parent rotation and scale. A local browser preview used the homestead component with simplified lighting and local Draco decoding. It checked all 12 loads and the mature stage 14 pop-in. Device frame time and the full postprocessing stack remain untested.
 
-For release keep Plants on its existing parent and use nodes.Plants.material with a distinct material in the assembly. The original shared material renders wheat green. Preserve the original texture for Grass and Big_Fan. Do not let assemble_live.py assign Homestead_Timber to the garden. Leave Plant_Sand at stage 9. No growth swaps or production changes are included. Recommend harvest at stage 14 for a single reveal. Seedlings are subtle at the opening distance.
+## Live integration
+
+[Assembly](../scripts/assemble_live.py) packages the three combined exports into homestead-live.glb with one Garden_Crops material. Grass and Big_Fan retain their original texture. Plant_Sand still appears at stage 9.
+
+The stage 14 pop-in uses Plants for seedlings through stage 17, Plants_Growing for stages 18–21 and Plants_Mature for stages 22–26. Only one crop mesh is drawn. The existing visit count selects the geometry directly, including after a jump in visits. The browser check used the assembled model and app component at stages 13, 14, 17, 18, 21, 22 and 26.

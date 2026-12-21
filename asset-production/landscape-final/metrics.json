@@ -1,0 +1,232 @@
+[
+  {
+    "id": "Tree",
+    "stage": 1,
+    "master": "Tree.blend",
+    "glb": "Tree.glb",
+    "triangles": 8508,
+    "bytes": 237532,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      -20.18111228942871,
+      -37.092193603515625,
+      0.05329875648021698
+    ],
+    "bounds_max": [
+      32.95391082763672,
+      26.68619155883789,
+      6.099086284637451
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ]
+  },
+  {
+    "id": "Tree6",
+    "stage": 1,
+    "master": "Tree6.blend",
+    "glb": "Tree6.glb",
+    "triangles": 1418,
+    "bytes": 90636,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      2.3040928840637207,
+      -36.98533630371094,
+      0.11325911432504654
+    ],
+    "bounds_max": [
+      5.039438724517822,
+      -34.38388442993164,
+      5.179184436798096
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ]
+  },
+  {
+    "id": "tree",
+    "stage": 1,
+    "master": "Distant_oaks.blend",
+    "glb": "Distant_oaks.glb",
+    "triangles": 3540,
+    "bytes": 127948,
+    "texture": "Woodland.png",
+    "position_bits": 20,
+    "bounds_min": [
+      -156.6840362548828,
+      -0.06436686217784882,
+      -0.5364696979522705
+    ],
+    "bounds_max": [
+      30.71906089782715,
+      138.1630096435547,
+      5.388910293579102
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ]
+  },
+  {
+    "id": "Shrubs",
+    "stage": 1,
+    "master": "Shrubs.blend",
+    "glb": "Shrubs.glb",
+    "triangles": 4320,
+    "bytes": 152960,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      -19.21869659423828,
+      -36.800575256347656,
+      0.06057887151837349
+    ],
+    "bounds_max": [
+      33.83125305175781,
+      25.780839920043945,
+      1.3729296922683716
+    ],
+    "materials": [
+      "Prairie_Shrubs"
+    ]
+  },
+  {
+    "id": "Grass",
+    "stage": 2,
+    "master": "Grass.blend",
+    "glb": "Grass.glb",
+    "triangles": 4522,
+    "bytes": 125752,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      0.42431899905204773,
+      -29.00568962097168,
+      0.10537434369325638
+    ],
+    "bounds_max": [
+      19.56829833984375,
+      -24.677465438842773,
+      0.6721113324165344
+    ],
+    "materials": [
+      "Plants_Grass_Fan_Material"
+    ]
+  },
+  {
+    "id": "green",
+    "stage": 1,
+    "master": "green.blend",
+    "glb": "green.glb",
+    "triangles": 4680,
+    "bytes": 40292,
+    "texture": "Hills.png",
+    "position_bits": 20,
+    "bounds_min": [
+      -186.1322479248047,
+      -13.924357414245605,
+      -19.1777286529541
+    ],
+    "bounds_max": [
+      76.46142578125,
+      176.4452362060547,
+      7.108943462371826
+    ],
+    "materials": [
+      "Material.001"
+    ]
+  },
+  {
+    "id": "Ground.001",
+    "stage": 1,
+    "master": "Ground.001.blend",
+    "glb": "Ground.001.glb",
+    "triangles": 1388,
+    "bytes": 185768,
+    "texture": "Prairie.png",
+    "position_bits": 20,
+    "bounds_min": [
+      -182.33387756347656,
+      -58.56328201293945,
+      -0.0017079956596717238
+    ],
+    "bounds_max": [
+      86.72296142578125,
+      180.68592834472656,
+      0.11332498490810394
+    ],
+    "materials": [
+      "Ground_Material"
+    ]
+  },
+  {
+    "id": "Plant_Sand",
+    "stage": 9,
+    "master": "Plant_Sand.blend",
+    "glb": "Plant_Sand.glb",
+    "triangles": 1696,
+    "bytes": 79192,
+    "texture": "Loam.png",
+    "position_bits": 18,
+    "bounds_min": [
+      5.5561347007751465,
+      -18.263744354248047,
+      0.10871045291423798
+    ],
+    "bounds_max": [
+      13.38555908203125,
+      -9.65274429321289,
+      0.46927863359451294
+    ],
+    "materials": [
+      "Ground_Material"
+    ]
+  },
+  {
+    "id": "Sand_Stone",
+    "stage": 1,
+    "master": "Sand_Stone.blend",
+    "glb": "Sand_Stone.glb",
+    "triangles": 2144,
+    "bytes": 86204,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      -3.3029513359069824,
+      -28.678600311279297,
+      0.02470259740948677
+    ],
+    "bounds_max": [
+      4.903738498687744,
+      -14.69958209991455,
+      0.8796769380569458
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ]
+  },
+  {
+    "id": "Cut_Tree",
+    "stage": 7,
+    "master": "Cut_Tree.blend",
+    "glb": "Cut_Tree.glb",
+    "triangles": 792,
+    "bytes": 72432,
+    "texture": "Woodland.png",
+    "position_bits": 18,
+    "bounds_min": [
+      -4.453136920928955,
+      -28.77886390686035,
+      0.0889902114868164
+    ],
+    "bounds_max": [
+      4.127523899078369,
+      -7.30361795425415,
+      1.0432772636413574
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ]
+  }
+]

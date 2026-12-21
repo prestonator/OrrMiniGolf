@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 ART = ROOT / "asset-production"
+CROPS = {"Plants": "seedling", "Plants_Growing": "growing", "Plants_Mature": "harvest"}
 
 
 def read(path):
@@ -40,6 +41,23 @@ def assemble():
                 raise ValueError(name)
             sources[name] = doc, views, node
 
+    # The three reviewed exports all use the original Plants node and frame.
+    for name, growth in CROPS.items():
+        doc, views = read(ART / "crops-v2" / f"Plants-{growth}.glb")
+        node, = doc["nodes"]
+        assert node["name"] == "Plants"
+        sources[name] = doc, views, dict(node, name=name)
+
+    landscape = ART / "landscape-final"
+    finishes = {}
+    for item in json.loads((landscape / "metrics.json").read_text()):
+        doc, views = read(landscape / item["glb"])
+        node, = doc["nodes"]
+        name = node["name"]
+        assert name == item["id"] and (name in sources or name == "Shrubs")
+        sources[name] = doc, views, node
+        finishes[name] = "Landscape_" + Path(item["texture"]).stem
+
     live = {key: base[key] for key in ("asset", "extensionsUsed", "extensionsRequired")}
     live.update(nodes=[], meshes=[], materials=[], images=[], textures=[],
                 samplers=[], accessors=[], bufferViews=[], scene=0,
@@ -69,6 +87,10 @@ def assemble():
         key = mat["name"] if doc is base else "Homestead_Timber"
         if name == "Road":
             key = "Yard_Earth"
+        elif name in CROPS:
+            key = "Garden_Crops"
+        elif name in finishes:
+            key = finishes[name]
         if key not in materials:
             materials[key] = len(live["materials"])
             pbr = mat["pbrMetallicRoughness"]

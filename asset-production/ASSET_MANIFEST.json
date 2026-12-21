@@ -12,7 +12,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: localized soil, footpaths, yard wear and drainage; retain extent/anchors.",
       "materials": [
         "Ground_Material"
@@ -48,7 +48,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-21-Ground_001.png"
+      "baseline_preview": "audit/previews/object-21-Ground_001.png",
+      "candidate": {
+        "master": "landscape-final/Ground.001.blend",
+        "glb": "landscape-final/Ground.001.glb",
+        "preview": "landscape-final/claim-after.png",
+        "before": "landscape-final/claim-before.png",
+        "triangles": 1388,
+        "bytes": 185768,
+        "texture": [
+          1536,
+          1536
+        ],
+        "atlas": "landscape-final/Prairie.png",
+        "runtimeMaterial": "Landscape_Prairie",
+        "positionBits": 20
+      }
     },
     {
       "id": "green",
@@ -56,7 +71,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Remodel P1: reference-based low relief; soften boundary silhouette naturally.",
       "materials": [
         "Material.001"
@@ -92,7 +107,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-24-green.png"
+      "baseline_preview": "audit/previews/object-24-green.png",
+      "candidate": {
+        "master": "landscape-final/green.blend",
+        "glb": "landscape-final/green.glb",
+        "preview": "landscape-final/ridge-after.png",
+        "before": "landscape-final/ridge-before.png",
+        "triangles": 4680,
+        "bytes": 40292,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Hills.png",
+        "runtimeMaterial": "Landscape_Hills",
+        "positionBits": 20
+      }
     },
     {
       "id": "Road",
@@ -160,7 +190,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P2: local material variation, better ground blending and placement near work.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -196,7 +226,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-32-Sand_Stone.png"
+      "baseline_preview": "audit/previews/object-32-Sand_Stone.png",
+      "candidate": {
+        "master": "landscape-final/Sand_Stone.blend",
+        "glb": "landscape-final/Sand_Stone.glb",
+        "preview": "landscape-final/clearing-after.png",
+        "before": "landscape-final/clearing-before.png",
+        "triangles": 2144,
+        "bytes": 86204,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     },
     {
       "id": "Tree",
@@ -204,7 +249,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: 3–5 reusable variants, asymmetric limbs, reference-driven placement.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -240,7 +285,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-08-Tree.png"
+      "baseline_preview": "audit/previews/object-08-Tree.png",
+      "candidate": {
+        "master": "landscape-final/Tree.blend",
+        "glb": "landscape-final/Tree.glb",
+        "preview": "landscape-final/oaks-after.png",
+        "before": "landscape-final/oaks-before.png",
+        "triangles": 8508,
+        "bytes": 237532,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     },
     {
       "id": "Tree6",
@@ -248,7 +308,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Remodel P2: replace with same regional tree family; retain identifier/placement.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -284,7 +344,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-16-Tree6.png"
+      "baseline_preview": "audit/previews/object-16-Tree6.png",
+      "candidate": {
+        "master": "landscape-final/Tree6.blend",
+        "glb": "landscape-final/Tree6.glb",
+        "preview": "landscape-final/oaks-after.png",
+        "before": "landscape-final/oaks-before.png",
+        "triangles": 1418,
+        "bytes": 90636,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     },
     {
       "id": "tree",
@@ -292,7 +367,7 @@
       "stage": 1,
       "reveal": "base",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: regional species silhouettes and irregular distribution, retain stage contract.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -328,7 +403,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-09-tree.png"
+      "baseline_preview": "audit/previews/object-09-tree.png",
+      "candidate": {
+        "master": "landscape-final/Distant_oaks.blend",
+        "glb": "landscape-final/Distant_oaks.glb",
+        "preview": "landscape-final/ridge-after.png",
+        "before": "landscape-final/ridge-before.png",
+        "triangles": 3540,
+        "bytes": 127948,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 20
+      }
     },
     {
       "id": "Grass",
@@ -336,7 +426,7 @@
       "stage": 2,
       "reveal": "PopIn",
       "batch": 1,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: clump variety and restrained density around edges, avoid expensive overdraw.",
       "materials": [
         "Plants_Grass_Fan_Material"
@@ -372,7 +462,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-12-Grass.png"
+      "baseline_preview": "audit/previews/object-12-Grass.png",
+      "candidate": {
+        "master": "landscape-final/Grass.blend",
+        "glb": "landscape-final/Grass.glb",
+        "preview": "landscape-final/verge-after.png",
+        "before": "landscape-final/verge-before.png",
+        "triangles": 4522,
+        "bytes": 125752,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     },
     {
       "id": "Tent",
@@ -573,7 +678,7 @@
       "stage": 7,
       "reveal": "DropDown",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P2: growth rings, cuts and matching tree species; retain narrative placement.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -609,7 +714,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-00-Cut_Tree.png"
+      "baseline_preview": "audit/previews/object-00-Cut_Tree.png",
+      "candidate": {
+        "master": "landscape-final/Cut_Tree.blend",
+        "glb": "landscape-final/Cut_Tree.glb",
+        "preview": "landscape-final/clearing-after.png",
+        "before": "landscape-final/clearing-before.png",
+        "triangles": 792,
+        "bytes": 72432,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     },
     {
       "id": "Well",
@@ -661,7 +781,7 @@
       "stage": 9,
       "reveal": "DropDown",
       "batch": 2,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P1: shallow furrows, uneven worked edges and integration with crop rows.",
       "materials": [
         "Ground_Material"
@@ -697,7 +817,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-14-Plant_Sand.png"
+      "baseline_preview": "audit/previews/object-14-Plant_Sand.png",
+      "candidate": {
+        "master": "landscape-final/Plant_Sand.blend",
+        "glb": "landscape-final/Plant_Sand.glb",
+        "preview": "landscape-final/earth-after.png",
+        "before": "landscape-final/earth-before.png",
+        "triangles": 1696,
+        "bytes": 79192,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Loam.png",
+        "runtimeMaterial": "Landscape_Loam",
+        "positionBits": 18
+      }
     },
     {
       "id": "Water_Shower",
@@ -898,7 +1033,7 @@
       "stage": 14,
       "reveal": "PopIn",
       "batch": 2,
-      "status": "candidate awaiting approval",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: preserve visible crops, simplify repeated leaves, instance shared species; rough target 8–15k triangles subject to screenshots.",
       "materials": [
         "Plants_Grass_Fan_Material"
@@ -935,7 +1070,16 @@
         0
       ],
       "baseline_preview": "audit/previews/object-19-Plants.png",
-      "candidate": {
+      "live": {
+        "file": "../public/homestead-live.glb",
+        "material": "Garden_Crops",
+        "stages": [
+          { "from": 14, "through": 17, "node": "Plants", "growth": "seedling" },
+          { "from": 18, "through": 21, "node": "Plants_Growing", "growth": "growing" },
+          { "from": 22, "through": 26, "node": "Plants_Mature", "growth": "harvest" }
+        ]
+      },
+      "approved": {
         "node": "Plants",
         "triangles": 14985,
         "bytes": 227432,
@@ -969,7 +1113,7 @@
         "rgba8BytesBeforeMipmaps": 786432,
         "primitives": 1,
         "compression": "Draco 16-bit positions / 14-bit UVs, JPEG 86",
-        "integration": "Stage 14 PopIn. Use a dedicated crop material when merging. Keep Grass and Big_Fan on the original shared material. Growth swaps are unassigned.",
+        "integration": "One active crop mesh with the stage 14 PopIn. Geometry changes at stages 18 and 22. Grass and Big_Fan retain the original shared material.",
         "variants": [
           {
             "node": "Corn",
@@ -1727,7 +1871,7 @@
     },
     {
       "name": "Regional oak variants",
-      "status": "proposed authoring parts for existing tree groups",
+      "status": "integrated in Tree, Tree6 and tree",
       "stage": 1
     },
     {
@@ -1945,6 +2089,60 @@
         "positionBits": 16,
         "validation": "Blender reimport and packed master verified. Browser pending."
       }
+    },
+    {
+      "id": "Shrubs",
+      "name": "Low prairie shrubs",
+      "status": "approved and integrated",
+      "stage": 1,
+      "bounds_min": [
+        -19.21869659423828,
+        -36.800575256347656,
+        0.06057887151837349
+      ],
+      "bounds_max": [
+        33.83125305175781,
+        25.780839920043945,
+        1.3729296922683716
+      ],
+      "dimensions_world": [
+        53.049949645996094,
+        62.5814151763916,
+        1.312350820749998
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Prairie_Shrubs"
+      ],
+      "candidate": {
+        "master": "landscape-final/Shrubs.blend",
+        "glb": "landscape-final/Shrubs.glb",
+        "preview": "landscape-final/oaks-after.png",
+        "before": "landscape-final/oaks-before.png",
+        "triangles": 4320,
+        "bytes": 152960,
+        "texture": [
+          512,
+          512
+        ],
+        "atlas": "landscape-final/Woodland.png",
+        "runtimeMaterial": "Landscape_Woodland",
+        "positionBits": 18
+      }
     }
   ],
   "buildingsReview": {
@@ -1970,5 +2168,22 @@
     "opening": "yard-review/opening-after.png",
     "settled": "yard-review/settled-after.png",
     "integration": "Included in homestead-live.glb. Road uses Yard_Earth. Fence and gates share stage 15, platforms stage 20, hitching posts stage 21. All four use Homestead_Timber."
+  },
+  "landscapeReview": {
+    "generator": "scripts/landscape.py",
+    "renderer": "scripts/landscape_review.py",
+    "review": "landscape-final/README.md",
+    "comparison": "landscape-final/comparison.png",
+    "source": "../public/homestead-live.glb",
+    "sourceSha256": "4755029f072e15cc2bd87a9ec2b1e80e7580b6a148d175955d2cc62f145182ec",
+    "opening": "landscape-final/opening-after.png",
+    "settled": "landscape-final/settled-after.png",
+    "baselineTriangles": 17356,
+    "triangles": 33008,
+    "standaloneBytes": 1198716,
+    "uniqueRgba8BytesBeforeMipmaps": 12582912,
+    "primitives": 10,
+    "validation": "Packed masters reopened, Draco round trips and browser component verified. Mobile frame time unmeasured.",
+    "integration": "Integrated in homestead-live.glb. Seven meshes share Landscape_Woodland. Shrubs appear at stage 1. Prairie, Loam and Hills retain separate materials."
   }
 }

@@ -28,6 +28,8 @@ type GLTFResult = GLTF & {
     Big_Fan: THREE.Mesh;
     Grass: THREE.Mesh;
     Plants: THREE.Mesh;
+    Plants_Growing: THREE.Mesh;
+    Plants_Mature: THREE.Mesh;
     Hen_House: THREE.Mesh;
     Lamp: THREE.Mesh;
     Part: THREE.Mesh;
@@ -42,6 +44,7 @@ type GLTFResult = GLTF & {
     Pant_Shirt_Hang: THREE.Mesh;
     Sand_Stone: THREE.Mesh;
     Tree: THREE.Mesh;
+    Shrubs: THREE.Mesh;
     Tree6: THREE.Mesh;
     Washroom: THREE.Mesh;
     Water_Basket: THREE.Mesh;
@@ -49,13 +52,16 @@ type GLTFResult = GLTF & {
   };
   materials: {
     Tree_Fence_Sand_Material: THREE.MeshStandardMaterial;
-    ["Material.001"]: THREE.MeshStandardMaterial;
+    Landscape_Hills: THREE.MeshStandardMaterial;
+    Landscape_Woodland: THREE.MeshStandardMaterial;
+    Landscape_Loam: THREE.MeshStandardMaterial;
     Bonfire_Well_Material: THREE.MeshStandardMaterial;
     Homestead_Timber: THREE.MeshStandardMaterial;
     Yard_Earth: THREE.MeshStandardMaterial;
-    Ground_Material: THREE.MeshStandardMaterial;
+    Landscape_Prairie: THREE.MeshStandardMaterial;
     Horse_Material: THREE.MeshStandardMaterial;
     Plants_Grass_Fan_Material: THREE.MeshStandardMaterial;
+    Garden_Crops: THREE.MeshStandardMaterial;
     Tent_Hen_House_Material: THREE.MeshStandardMaterial;
   };
   animations: GLTFAction[];
@@ -102,6 +108,12 @@ type ModelProps = React.JSX.IntrinsicElements["group"] & {
 
 export function Model({ currentStage = 1, ...props }: ModelProps) {
   const { nodes, materials } = useGLTF(HOMESTEAD_URL) as unknown as GLTFResult;
+  const crops =
+    currentStage >= 22
+      ? nodes.Plants_Mature
+      : currentStage >= 18
+        ? nodes.Plants_Growing
+        : nodes.Plants;
 
   return (
     <group {...props} dispose={null}>
@@ -111,12 +123,12 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           <mesh
             receiveShadow
             geometry={nodes.Ground001.geometry}
-            material={materials.Ground_Material}
+            material={materials.Landscape_Prairie}
           />
           <mesh
             castShadow
             geometry={nodes.green.geometry}
-            material={materials["Material.001"]}
+            material={materials.Landscape_Hills}
           />
           <mesh
             receiveShadow
@@ -127,25 +139,31 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Sand_Stone.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Landscape_Woodland}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Shrubs.geometry}
+            material={materials.Landscape_Woodland}
           />
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.Tree.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Landscape_Woodland}
           />
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.Tree6.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Landscape_Woodland}
           />
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.tree.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Landscape_Woodland}
           />
         </group>
 
@@ -155,7 +173,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Grass.geometry}
-            material={materials.Plants_Grass_Fan_Material}
+            material={materials.Landscape_Woodland}
           />
         </PopInGroup>
 
@@ -205,7 +223,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Cut_Tree.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Landscape_Woodland}
           />
         </DropDownGroup>
 
@@ -224,7 +242,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           <mesh
             receiveShadow
             geometry={nodes.Plant_Sand.geometry}
-            material={materials.Ground_Material}
+            material={materials.Landscape_Loam}
           />
         </DropDownGroup>
 
@@ -273,8 +291,8 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           <mesh
             castShadow
             receiveShadow
-            geometry={nodes.Plants.geometry}
-            material={materials.Plants_Grass_Fan_Material}
+            geometry={crops.geometry}
+            material={materials.Garden_Crops}
           />
         </PopInGroup>
 
