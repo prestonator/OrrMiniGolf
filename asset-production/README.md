@@ -1,5 +1,9 @@
 # Blender asset production
 
+## Start here for new homestead work
+
+Read [art direction](ART_DIRECTION.md), [asset standards and Blender commands](ASSET_STANDARDS.md), [asset manifest](ASSET_MANIFEST.json) and [production batches](PRODUCTION_ROADMAP.md). Append finishes from [MATERIAL_LIBRARY.blend](MATERIAL_LIBRARY.blend). The [approved barn](barn-v1/barn.blend) is the visual reference. Its original generator writes into the approved folder, so use [production.py](scripts/production.py) for new work.
+
 ## Read-only asset audit
 
 See [findings and prioritized roadmap](audit/findings.md), [measured inventory](audit/technical-inventory.md), and [interactive contact sheet](audit/contact-sheet.html). The audit covers all 13 local GLB/blend files, including ignored build/test outputs, and provides individual previews of all 33 current homestead meshes. `audit/source-integrity.json` records unchanged source hashes. No production changes were made.

@@ -1,0 +1,1480 @@
+{
+  "schema": 1,
+  "source": "../public/homestead.glb",
+  "sha256": "5a75e29aa42a45870be8f72b14218422c9f2f5d1f3821387691fdf8fbff4901b",
+  "coordinates": "Blender world XYZ, Z up. Measurements and triangles describe baseline.",
+  "planning": "homestead-planning/homestead-review.blend",
+  "library": "MATERIAL_LIBRARY.blend",
+  "assets": [
+    {
+      "id": "Ground.001",
+      "jsx": "Ground001",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: localized soil, footpaths, yard wear and drainage; retain extent/anchors.",
+      "materials": [
+        "Ground_Material"
+      ],
+      "triangles": 876,
+      "dimensions_world": [
+        269.05682373046875,
+        239.24920654296875,
+        0.11503297835588455
+      ],
+      "bounds_min": [
+        -182.33387756347656,
+        -58.56328201293945,
+        -0.0017079956596717238
+      ],
+      "bounds_max": [
+        86.72296142578125,
+        180.68592834472656,
+        0.11332498490810394
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-21-Ground_001.png"
+    },
+    {
+      "id": "green",
+      "jsx": "green",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Remodel P1: reference-based low relief; soften boundary silhouette naturally.",
+      "materials": [
+        "Material.001"
+      ],
+      "triangles": 1408,
+      "dimensions_world": [
+        262.59368896484375,
+        190.36959838867188,
+        26.286672592163086
+      ],
+      "bounds_min": [
+        -186.1322479248047,
+        -13.924357414245605,
+        -19.1777286529541
+      ],
+      "bounds_max": [
+        76.46142578125,
+        176.4452362060547,
+        7.108943462371826
+      ],
+      "origin_world": [
+        0,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-24-green.png"
+    },
+    {
+      "id": "Road",
+      "jsx": "Road",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: wheel ruts, uneven shoulders, believable access; preserve required routes.",
+      "materials": [
+        "Ground_Material"
+      ],
+      "triangles": 18,
+      "dimensions_world": [
+        270.0042724609375,
+        23.55100440979004,
+        0.000007134690804377897
+      ],
+      "bounds_min": [
+        -183.28131103515625,
+        -34.13371276855469,
+        -0.000012734381925838534
+      ],
+      "bounds_max": [
+        86.72297668457031,
+        -10.582708358764648,
+        -0.000005599691121460637
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-26-Road.png"
+    },
+    {
+      "id": "Sand_Stone",
+      "jsx": "Sand_Stone",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Refine P2: local material variation, better ground blending and placement near work.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 536,
+      "dimensions_world": [
+        8.206689834594727,
+        13.979018211364746,
+        0.8549743294715881
+      ],
+      "bounds_min": [
+        -3.3029513359069824,
+        -28.678600311279297,
+        0.02470259740948677
+      ],
+      "bounds_max": [
+        4.903738498687744,
+        -14.69958209991455,
+        0.8796769380569458
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-32-Sand_Stone.png"
+    },
+    {
+      "id": "Tree",
+      "jsx": "Tree",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: 3–5 reusable variants, asymmetric limbs, reference-driven placement.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 3264,
+      "dimensions_world": [
+        53.13502502441406,
+        63.778385162353516,
+        6.045787334442139
+      ],
+      "bounds_min": [
+        -20.18111228942871,
+        -37.092193603515625,
+        0.05329875648021698
+      ],
+      "bounds_max": [
+        32.95391082763672,
+        26.68619155883789,
+        6.099086284637451
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-08-Tree.png"
+    },
+    {
+      "id": "Tree6",
+      "jsx": "Tree6",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Remodel P2: replace with same regional tree family; retain identifier/placement.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 128,
+      "dimensions_world": [
+        2.7353458404541016,
+        2.601451873779297,
+        5.065925121307373
+      ],
+      "bounds_min": [
+        2.3040928840637207,
+        -36.98533630371094,
+        0.11325911432504654
+      ],
+      "bounds_max": [
+        5.039438724517822,
+        -34.38388442993164,
+        5.179184436798096
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-16-Tree6.png"
+    },
+    {
+      "id": "tree",
+      "jsx": "tree",
+      "stage": 1,
+      "reveal": "base",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: regional species silhouettes and irregular distribution, retain stage contract.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 8160,
+      "dimensions_world": [
+        187.40309143066406,
+        138.2273712158203,
+        5.925379753112793
+      ],
+      "bounds_min": [
+        -156.6840362548828,
+        -0.06436686217784882,
+        -0.5364696979522705
+      ],
+      "bounds_max": [
+        30.71906089782715,
+        138.1630096435547,
+        5.388910293579102
+      ],
+      "origin_world": [
+        0,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-09-tree.png"
+    },
+    {
+      "id": "Grass",
+      "jsx": "Grass",
+      "stage": 2,
+      "reveal": "PopIn",
+      "batch": 1,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: clump variety and restrained density around edges, avoid expensive overdraw.",
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ],
+      "triangles": 1768,
+      "dimensions_world": [
+        19.143980026245117,
+        4.328224182128906,
+        0.5667369961738586
+      ],
+      "bounds_min": [
+        0.42431899905204773,
+        -29.00568962097168,
+        0.10537434369325638
+      ],
+      "bounds_max": [
+        19.56829833984375,
+        -24.677465438842773,
+        0.6721113324165344
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-12-Grass.png"
+    },
+    {
+      "id": "Tent",
+      "jsx": "Tent",
+      "stage": 3,
+      "reveal": "DropDown",
+      "batch": 3,
+      "status": "planned revision",
+      "scope": "Refine P2: seams, tension, stakes, dirt at hem; split authoring components but preserve exported grouping.",
+      "materials": [
+        "Tent_Hen_House_Material"
+      ],
+      "triangles": 2984,
+      "dimensions_world": [
+        5.861184120178223,
+        28.604047775268555,
+        2.994328498840332
+      ],
+      "bounds_min": [
+        -7.5349249839782715,
+        -28.778959274291992,
+        0.0936964750289917
+      ],
+      "bounds_max": [
+        -1.6737406253814697,
+        -0.1749109923839569,
+        3.088024854660034
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-15-Tent.png"
+    },
+    {
+      "id": "Bonfire",
+      "jsx": "Bonfire",
+      "stage": 4,
+      "reveal": "PopIn",
+      "batch": 6,
+      "status": "planned revision",
+      "scope": "Refine P2: ash, char, irregular stones and restrained ember treatment.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 1053,
+      "dimensions_world": [
+        2.3358383178710938,
+        2.3449997901916504,
+        1.4349404573440552
+      ],
+      "bounds_min": [
+        -4.4350666999816895,
+        -9.541533470153809,
+        0.023278873413801193
+      ],
+      "bounds_max": [
+        -2.0992283821105957,
+        -7.196533679962158,
+        1.458219289779663
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-18-Bonfire.png"
+    },
+    {
+      "id": "Washroom",
+      "jsx": "Washroom",
+      "stage": 5,
+      "reveal": "DropDown",
+      "batch": 3,
+      "status": "planned revision",
+      "scope": "Refine P2: construction joints, wear and ventilation; keep separation from water source in layout.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 832,
+      "dimensions_world": [
+        1.840160846710205,
+        1.5470809936523438,
+        3.1118249893188477
+      ],
+      "bounds_min": [
+        7.157423496246338,
+        -6.864827632904053,
+        0.11326824128627777
+      ],
+      "bounds_max": [
+        8.997584342956543,
+        -5.317746639251709,
+        3.225093126296997
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-27-Washroom.png"
+    },
+    {
+      "id": "Shovel4",
+      "jsx": "Shovel4",
+      "stage": 6,
+      "reveal": "PopIn",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: lower-cost handles/blades, sharpen readable silhouettes; keep placements.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 3036,
+      "dimensions_world": [
+        2.1946957111358643,
+        10.335068702697754,
+        1.5001429319381714
+      ],
+      "bounds_min": [
+        -2.3749704360961914,
+        -25.893798828125,
+        0.33843719959259033
+      ],
+      "bounds_max": [
+        -0.18027465045452118,
+        -15.558730125427246,
+        1.8385801315307617
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-29-Shovel4.png"
+    },
+    {
+      "id": "Cut_Tree",
+      "jsx": "Cut_Tree",
+      "stage": 7,
+      "reveal": "DropDown",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Refine P2: growth rings, cuts and matching tree species; retain narrative placement.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 792,
+      "dimensions_world": [
+        8.580660820007324,
+        21.47524642944336,
+        0.954287052154541
+      ],
+      "bounds_min": [
+        -4.453136920928955,
+        -28.77886390686035,
+        0.0889902114868164
+      ],
+      "bounds_max": [
+        4.127523899078369,
+        -7.30361795425415,
+        1.0432772636413574
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-00-Cut_Tree.png"
+    },
+    {
+      "id": "Well",
+      "jsx": "Well",
+      "stage": 8,
+      "reveal": "DropDown",
+      "batch": 4,
+      "status": "planned revision",
+      "scope": "Partial rebuild P2: simplify hidden/circular geometry, improve masonry and winding hardware.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 3712,
+      "dimensions_world": [
+        2.3366990089416504,
+        2.345369338989258,
+        2.4921650886535645
+      ],
+      "bounds_min": [
+        4.971214294433594,
+        -27.273117065429688,
+        0.11326205730438232
+      ],
+      "bounds_max": [
+        7.307913303375244,
+        -24.92774772644043,
+        2.6054270267486572
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-22-Well.png"
+    },
+    {
+      "id": "Plant_Sand",
+      "jsx": "Plant_Sand",
+      "stage": 9,
+      "reveal": "DropDown",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Refine P1: shallow furrows, uneven worked edges and integration with crop rows.",
+      "materials": [
+        "Ground_Material"
+      ],
+      "triangles": 424,
+      "dimensions_world": [
+        7.8294243812561035,
+        8.611000061035156,
+        0.36056816577911377
+      ],
+      "bounds_min": [
+        5.5561347007751465,
+        -18.263744354248047,
+        0.10871045291423798
+      ],
+      "bounds_max": [
+        13.38555908203125,
+        -9.65274429321289,
+        0.46927863359451294
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-14-Plant_Sand.png"
+    },
+    {
+      "id": "Water_Shower",
+      "jsx": "Water_Shower",
+      "stage": 10,
+      "reveal": "PopIn",
+      "batch": 4,
+      "status": "planned revision",
+      "scope": "Refine P2: seams, spout/rose detail, handle thickness and worn metal. Keep runtime name.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 524,
+      "dimensions_world": [
+        0.6182384490966797,
+        1.2637062072753906,
+        0.9516946077346802
+      ],
+      "bounds_min": [
+        13.555225372314453,
+        -12.691559791564941,
+        0.11308756470680237
+      ],
+      "bounds_max": [
+        14.173463821411133,
+        -11.42785358428955,
+        1.0647821426391602
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-23-Water_Shower.png"
+    },
+    {
+      "id": "Wood",
+      "jsx": "Wood",
+      "stage": 11,
+      "reveal": "PopIn",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Refine P1: resolve narrative with intended lumber or model split firewood after approval.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 108,
+      "dimensions_world": [
+        1.3003787994384766,
+        2.6085593700408936,
+        0.5066501498222351
+      ],
+      "bounds_min": [
+        9.359097480773926,
+        -6.423011302947998,
+        0.11321160942316055
+      ],
+      "bounds_max": [
+        10.659476280212402,
+        -3.8144519329071045,
+        0.6198617815971375
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-17-Wood.png"
+    },
+    {
+      "id": "Hen_House",
+      "jsx": "Hen_House",
+      "stage": 12,
+      "reveal": "DropDown",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Partial rebuild P2: simple rough-board coop, inspect period fencing reference, add use/wear.",
+      "materials": [
+        "Tent_Hen_House_Material"
+      ],
+      "triangles": 1130,
+      "dimensions_world": [
+        2.7083797454833984,
+        4.69737434387207,
+        3.268063545227051
+      ],
+      "bounds_min": [
+        14.040788650512695,
+        16.653974533081055,
+        0.11336325109004974
+      ],
+      "bounds_max": [
+        16.749168395996094,
+        21.351348876953125,
+        3.3814268112182617
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-30-Hen_House.png"
+    },
+    {
+      "id": "Lamp",
+      "jsx": "Lamp",
+      "stage": 13,
+      "reveal": "PopIn",
+      "batch": 6,
+      "status": "planned revision",
+      "scope": "Partial rebuild P2: choose documented oil-lantern reference; glass/chimney/burner hierarchy.",
+      "materials": [
+        "Tent_Hen_House_Material"
+      ],
+      "triangles": 848,
+      "dimensions_world": [
+        0.3654327392578125,
+        0.3654327392578125,
+        0.6016969680786133
+      ],
+      "bounds_min": [
+        -6.7729172706604,
+        -5.883713245391846,
+        0.11091822385787964
+      ],
+      "bounds_max": [
+        -6.407484531402588,
+        -5.518280506134033,
+        0.7126151919364929
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-07-Lamp.png"
+    },
+    {
+      "id": "Plants",
+      "jsx": "Plants",
+      "stage": 14,
+      "reveal": "PopIn",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: preserve visible crops, simplify repeated leaves, instance shared species; rough target 8–15k triangles subject to screenshots.",
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ],
+      "triangles": 45540,
+      "dimensions_world": [
+        7.000744819641113,
+        8.07243824005127,
+        2.031538963317871
+      ],
+      "bounds_min": [
+        6.004789352416992,
+        -17.974088668823242,
+        0.3678756058216095
+      ],
+      "bounds_max": [
+        13.005534172058105,
+        -9.901650428771973,
+        2.399414539337158
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-19-Plants.png"
+    },
+    {
+      "id": "Fence",
+      "jsx": "Fence",
+      "stage": 15,
+      "reveal": "DropDown",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: modular authoring sections, purposeful gates and wear; preserve export grouping initially.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 774,
+      "dimensions_world": [
+        54.50482177734375,
+        45.931358337402344,
+        1.1378182172775269
+      ],
+      "bounds_min": [
+        -16.041948318481445,
+        -23.801420211791992,
+        0.11485772579908371
+      ],
+      "bounds_max": [
+        38.46287155151367,
+        22.129940032958984,
+        1.2526758909225464
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-03-Fence.png"
+    },
+    {
+      "id": "Water_Basket",
+      "jsx": "Water_Basket",
+      "stage": 16,
+      "reveal": "PopIn",
+      "batch": 4,
+      "status": "planned revision",
+      "scope": "Refine P3: handle attachment, worn rim, subtle material variation.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 404,
+      "dimensions_world": [
+        0.5535383224487305,
+        0.5735645294189453,
+        0.5201398134231567
+      ],
+      "bounds_min": [
+        7.70512580871582,
+        -27.150123596191406,
+        0.1100187599658966
+      ],
+      "bounds_max": [
+        8.25866413116455,
+        -26.57655906677246,
+        0.630158543586731
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-10-Water_Basket.png"
+    },
+    {
+      "id": "Hen",
+      "jsx": "Hen",
+      "stage": 17,
+      "reveal": "PopIn",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: retain silhouette with simpler body/feet geometry and shared mesh variants.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 7480,
+      "dimensions_world": [
+        0.7244186401367188,
+        3.482438087463379,
+        0.6912598609924316
+      ],
+      "bounds_min": [
+        17.488332748413086,
+        15.537453651428223,
+        0.1133139356970787
+      ],
+      "bounds_max": [
+        18.212751388549805,
+        19.0198917388916,
+        0.8045737743377686
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-04-Hen.png"
+    },
+    {
+      "id": "Trolley",
+      "jsx": "Trolley",
+      "stage": 18,
+      "reveal": "PopIn",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Refine P2: readable period wheel and axle, wood wear; avoid modern pneumatic tire appearance.",
+      "materials": [
+        "Bonfire_Well_Material"
+      ],
+      "triangles": 1520,
+      "dimensions_world": [
+        12.685371398925781,
+        6.518065452575684,
+        0.8664447069168091
+      ],
+      "bounds_min": [
+        2.236766815185547,
+        -18.405357360839844,
+        0.11259397119283676
+      ],
+      "bounds_max": [
+        14.922138214111328,
+        -11.88729190826416,
+        0.979038655757904
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-20-Trolley.png"
+    },
+    {
+      "id": "Big_Fan",
+      "jsx": "Big_Fan",
+      "stage": 19,
+      "reveal": "PopIn",
+      "batch": 4,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: select a documented pre-1890 design, add pump linkage and credible tower joinery.",
+      "materials": [
+        "Plants_Grass_Fan_Material"
+      ],
+      "triangles": 1802,
+      "dimensions_world": [
+        3.640505790710449,
+        3.6977062225341797,
+        10.297377586364746
+      ],
+      "bounds_min": [
+        4.412047386169434,
+        -2.6282811164855957,
+        0.11326952278614044
+      ],
+      "bounds_max": [
+        8.052553176879883,
+        1.0694249868392944,
+        10.41064739227295
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-02-Big_Fan.png"
+    },
+    {
+      "id": "Part",
+      "jsx": "Part",
+      "stage": 20,
+      "reveal": "DropDown",
+      "batch": 2,
+      "status": "planned revision",
+      "scope": "Remodel P1: loose haystack or historically referenced pressed bundles; fibrous silhouette rather than yellow boxes.",
+      "materials": [
+        "Tent_Hen_House_Material"
+      ],
+      "triangles": 2664,
+      "dimensions_world": [
+        2.731679916381836,
+        4.600444793701172,
+        1.9516024589538574
+      ],
+      "bounds_min": [
+        10.46143913269043,
+        10.101908683776855,
+        0.10805395990610123
+      ],
+      "bounds_max": [
+        13.193119049072266,
+        14.702353477478027,
+        2.0596563816070557
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-28-Part.png"
+    },
+    {
+      "id": "Horse",
+      "jsx": "Horse",
+      "stage": 21,
+      "reveal": "PopIn",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Partial rebuild P2: prioritize harness, wheel/hub construction and canvas; split authoring groups.",
+      "materials": [
+        "Horse_Material"
+      ],
+      "triangles": 10052,
+      "dimensions_world": [
+        2.5146427154541016,
+        8.005711555480957,
+        3.9620540142059326
+      ],
+      "bounds_min": [
+        -12.01247787475586,
+        -17.743913650512695,
+        0.1132652536034584
+      ],
+      "bounds_max": [
+        -9.497835159301758,
+        -9.738202095031738,
+        4.075319290161133
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-25-Horse.png"
+    },
+    {
+      "id": "House_Part",
+      "jsx": "House_Part",
+      "stage": 22,
+      "reveal": "DropDown",
+      "batch": 3,
+      "status": "planned revision",
+      "scope": "Refine P1: inspect roof contact, eaves and chimney flashing/masonry; move with House.",
+      "materials": [
+        "Ground_Material"
+      ],
+      "triangles": 106,
+      "dimensions_world": [
+        9.932161331176758,
+        15.485214233398438,
+        7.7979044914245605
+      ],
+      "bounds_min": [
+        20.61476707458496,
+        -10.889310836791992,
+        0.11308024823665619
+      ],
+      "bounds_max": [
+        30.54692840576172,
+        4.595902919769287,
+        7.910984516143799
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-06-House_Part.png"
+    },
+    {
+      "id": "House",
+      "jsx": "House",
+      "stage": 22,
+      "reveal": "DropDown",
+      "batch": 3,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: rougher board treatment and credible construction; design an earlier claim-house/sod alternative only as approved new content.",
+      "materials": [
+        "House_Material"
+      ],
+      "triangles": 3824,
+      "dimensions_world": [
+        9.450319290161133,
+        16.137649536132812,
+        7.049821853637695
+      ],
+      "bounds_min": [
+        20.703125,
+        -11.642118453979492,
+        -0.0001377470325678587
+      ],
+      "bounds_max": [
+        30.153444290161133,
+        4.495532035827637,
+        7.049684047698975
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-05-House.png"
+    },
+    {
+      "id": "Out_Door",
+      "jsx": "Out_Door",
+      "stage": 23,
+      "reveal": "DropDown",
+      "batch": 3,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: integrate hatch into earth mound/cellar entrance; remove floating-prop reading.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 160,
+      "dimensions_world": [
+        2.336549758911133,
+        2.650761604309082,
+        1.0489470958709717
+      ],
+      "bounds_min": [
+        31.92066764831543,
+        -3.430257558822632,
+        0.1132705807685852
+      ],
+      "bounds_max": [
+        34.25721740722656,
+        -0.7794959545135498,
+        1.162217617034912
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-13-Out_Door.png"
+    },
+    {
+      "id": "Pant_Shirt_Hang",
+      "jsx": "Pant_Shirt_Hang",
+      "stage": 24,
+      "reveal": "PopIn",
+      "batch": 6,
+      "status": "planned revision",
+      "scope": "Refine P3: drape, rope sag, pegs and period garment silhouettes.",
+      "materials": [
+        "Tree_Fence_Sand_Material"
+      ],
+      "triangles": 548,
+      "dimensions_world": [
+        0.13728713989257812,
+        4.418874740600586,
+        1.9981105327606201
+      ],
+      "bounds_min": [
+        18.203428268432617,
+        -14.925121307373047,
+        0.11315440386533737
+      ],
+      "bounds_max": [
+        18.340715408325195,
+        -10.506246566772461,
+        2.111264944076538
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-31-Pant_Shirt_Hang.png"
+    },
+    {
+      "id": "Farm_House",
+      "jsx": "Farm_House",
+      "stage": 25,
+      "reveal": "DropDown",
+      "batch": 0,
+      "status": "approved standalone",
+      "scope": "Retain approved barn",
+      "materials": [
+        "Farm_House_Material"
+      ],
+      "triangles": 528,
+      "dimensions_world": [
+        9.896424293518066,
+        14.067953109741211,
+        9.954819679260254
+      ],
+      "bounds_min": [
+        0.695555567741394,
+        7.5182576179504395,
+        0.11292103677988052
+      ],
+      "bounds_max": [
+        10.59197998046875,
+        21.586210250854492,
+        10.067740440368652
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-11-Farm_House.png",
+      "approved": {
+        "master": "barn-v1/barn.blend",
+        "glb": "barn-v1/barn.glb",
+        "triangles": 5988,
+        "bytes": 198144
+      }
+    },
+    {
+      "id": "Pitch_Fork",
+      "jsx": "Pitch_Fork",
+      "stage": 26,
+      "reveal": "PopIn",
+      "batch": 5,
+      "status": "planned revision",
+      "scope": "Partial rebuild P1: simplify shafts/tines and inspect head attachment; retain stage identifier.",
+      "materials": [
+        "Tent_Hen_House_Material"
+      ],
+      "triangles": 3616,
+      "dimensions_world": [
+        2.190675735473633,
+        1.8948783874511719,
+        2.7440803050994873
+      ],
+      "bounds_min": [
+        9.073003768920898,
+        7.622350692749023,
+        0.06419090181589127
+      ],
+      "bounds_max": [
+        11.263679504394531,
+        9.517229080200195,
+        2.8082711696624756
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "baseline_preview": "audit/previews/object-01-Pitch_Fork.png"
+    }
+  ],
+  "proposals": [
+    {
+      "name": "Early claim shelter",
+      "status": "concept only",
+      "stage": null
+    },
+    {
+      "name": "Regional oak variants",
+      "status": "proposed authoring parts for existing tree groups",
+      "stage": 1
+    }
+  ]
+}
