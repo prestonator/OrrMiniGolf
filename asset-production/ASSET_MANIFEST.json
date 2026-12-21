@@ -452,7 +452,7 @@
       "stage": 5,
       "reveal": "DropDown",
       "batch": 3,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Refine P2: construction joints, wear and ventilation; keep separation from water source in layout.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -488,7 +488,24 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-27-Washroom.png"
+      "baseline_preview": "audit/previews/object-27-Washroom.png",
+      "candidate": {
+        "master": "buildings-review/outhouse.blend",
+        "glb": "buildings-review/Washroom.glb",
+        "triangles": 936,
+        "bytes": 163552,
+        "preview": "buildings-review/outhouse-after.png",
+        "reimport": "buildings-review/outhouse-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending.",
+        "triangleDelta": 104,
+        "before": "buildings-review/outhouse-before.png"
+      }
     },
     {
       "id": "Shovel4",
@@ -760,7 +777,7 @@
       "stage": 12,
       "reveal": "DropDown",
       "batch": 2,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Partial rebuild P2: simple rough-board coop, inspect period fencing reference, add use/wear.",
       "materials": [
         "Tent_Hen_House_Material"
@@ -796,7 +813,24 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-30-Hen_House.png"
+      "baseline_preview": "audit/previews/object-30-Hen_House.png",
+      "candidate": {
+        "master": "buildings-review/coop.blend",
+        "glb": "buildings-review/Hen_House.glb",
+        "triangles": 2004,
+        "bytes": 169188,
+        "preview": "buildings-review/coop-after.png",
+        "reimport": "buildings-review/coop-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending.",
+        "triangleDelta": 874,
+        "before": "buildings-review/coop-before.png"
+      }
     },
     {
       "id": "Lamp",
@@ -1200,7 +1234,7 @@
       "stage": 22,
       "reveal": "DropDown",
       "batch": 3,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Refine P1: inspect roof contact, eaves and chimney flashing/masonry; move with House.",
       "materials": [
         "Ground_Material"
@@ -1236,7 +1270,24 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-06-House_Part.png"
+      "baseline_preview": "audit/previews/object-06-House_Part.png",
+      "candidate": {
+        "master": "buildings-review/farmhouse.blend",
+        "glb": "buildings-review/House_Part.glb",
+        "triangles": 2208,
+        "bytes": 170700,
+        "preview": "buildings-review/farmhouse-after.png",
+        "reimport": "buildings-review/farmhouse-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending.",
+        "triangleDelta": 2102,
+        "before": "buildings-review/farmhouse-before.png"
+      }
     },
     {
       "id": "House",
@@ -1244,7 +1295,7 @@
       "stage": 22,
       "reveal": "DropDown",
       "batch": 3,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Partial rebuild P1: rougher board treatment and credible construction; design an earlier claim-house/sod alternative only as approved new content.",
       "materials": [
         "House_Material"
@@ -1280,7 +1331,24 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-05-House.png"
+      "baseline_preview": "audit/previews/object-05-House.png",
+      "candidate": {
+        "master": "buildings-review/farmhouse.blend",
+        "glb": "buildings-review/House.glb",
+        "triangles": 3156,
+        "bytes": 176480,
+        "preview": "buildings-review/farmhouse-after.png",
+        "reimport": "buildings-review/farmhouse-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending.",
+        "triangleDelta": -668,
+        "before": "buildings-review/farmhouse-before.png"
+      }
     },
     {
       "id": "Out_Door",
@@ -1288,7 +1356,7 @@
       "stage": 23,
       "reveal": "DropDown",
       "batch": 3,
-      "status": "planned revision",
+      "status": "candidate awaiting approval",
       "scope": "Partial rebuild P1: integrate hatch into earth mound/cellar entrance; remove floating-prop reading.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -1324,7 +1392,24 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-13-Out_Door.png"
+      "baseline_preview": "audit/previews/object-13-Out_Door.png",
+      "candidate": {
+        "master": "buildings-review/cellar.blend",
+        "glb": "buildings-review/Out_Door.glb",
+        "triangles": 432,
+        "bytes": 160436,
+        "preview": "buildings-review/cellar-after.png",
+        "reimport": "buildings-review/cellar-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending.",
+        "triangleDelta": 272,
+        "before": "buildings-review/cellar-before.png"
+      }
     },
     {
       "id": "Pant_Shirt_Hang",
@@ -1475,6 +1560,76 @@
       "name": "Regional oak variants",
       "status": "proposed authoring parts for existing tree groups",
       "stage": 1
+    },
+    {
+      "name": "Storage shed",
+      "id": "Storage_Shed",
+      "stage": null,
+      "status": "proposed placement, pending approval",
+      "bounds_min": [
+        -10,
+        11,
+        0.113
+      ],
+      "bounds_max": [
+        -5.32,
+        14.85,
+        4.38
+      ],
+      "dimensions_world": [
+        4.68,
+        3.85,
+        4.267
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Storage_Shed_Material"
+      ],
+      "candidate": {
+        "master": "buildings-review/shed.blend",
+        "glb": "buildings-review/Storage_Shed.glb",
+        "triangles": 2184,
+        "bytes": 170932,
+        "preview": "buildings-review/shed-after.png",
+        "reimport": "buildings-review/shed-reverse.png",
+        "texture": [
+          1024,
+          1024
+        ],
+        "meshCount": 1,
+        "compression": "Draco 16/14, JPEG 86",
+        "validation": "Blender round trip passed. Browser pending."
+      }
     }
-  ]
+  ],
+  "buildingsReview": {
+    "generator": "scripts/build_structures.py",
+    "opening": "buildings-review/opening.png",
+    "settled": "buildings-review/settled.png",
+    "sheet": "buildings-review/review.png",
+    "farmhouse": {
+      "nodes": [
+        "House",
+        "House_Part"
+      ],
+      "glb": "buildings-review/farmhouse.glb",
+      "bytes": 191976,
+      "triangles": 5364
+    },
+    "integration": "Standalone candidates. Bind their own materials to avoid changing other users of shared source materials."
+  }
 }

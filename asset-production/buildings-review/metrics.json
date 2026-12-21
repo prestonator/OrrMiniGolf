@@ -1,0 +1,38 @@
+{
+  "House": {
+    "master": "buildings-review/farmhouse.blend",
+    "glb": "buildings-review/House.glb",
+    "triangles": 3156,
+    "bytes": 176480
+  },
+  "House_Part": {
+    "master": "buildings-review/farmhouse.blend",
+    "glb": "buildings-review/House_Part.glb",
+    "triangles": 2208,
+    "bytes": 170700
+  },
+  "Hen_House": {
+    "master": "buildings-review/coop.blend",
+    "glb": "buildings-review/Hen_House.glb",
+    "triangles": 2004,
+    "bytes": 169188
+  },
+  "Washroom": {
+    "master": "buildings-review/outhouse.blend",
+    "glb": "buildings-review/Washroom.glb",
+    "triangles": 936,
+    "bytes": 163552
+  },
+  "Out_Door": {
+    "master": "buildings-review/cellar.blend",
+    "glb": "buildings-review/Out_Door.glb",
+    "triangles": 432,
+    "bytes": 160436
+  },
+  "Storage_Shed": {
+    "master": "buildings-review/shed.blend",
+    "glb": "buildings-review/Storage_Shed.glb",
+    "triangles": 2184,
+    "bytes": 170932
+  }
+}
