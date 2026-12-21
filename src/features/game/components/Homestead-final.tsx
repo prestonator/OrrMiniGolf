@@ -103,7 +103,7 @@ type ModelProps = React.JSX.IntrinsicElements["group"] & {
 
 export function Model({ currentStage = 1, ...props }: ModelProps) {
   const { nodes, materials } = useGLTF(
-    "/homestead-final-transformed.glb",
+    "/homestead.glb",
   ) as unknown as GLTFResult;
 
   return (
@@ -411,4 +411,4 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
   );
 }
 
-useGLTF.preload("/homestead-final-transformed.glb");
+useGLTF.preload("/homestead.glb");
