@@ -529,7 +529,7 @@
       "stage": 4,
       "reveal": "PopIn",
       "batch": 6,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P2: ash, char, irregular stones and restrained ember treatment.",
       "materials": [
         "Bonfire_Well_Material"
@@ -565,7 +565,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-18-Bonfire.png"
+      "baseline_preview": "audit/previews/object-18-Bonfire.png",
+      "candidate": {
+        "master": "implements-review/Bonfire.blend",
+        "glb": "implements-review/Bonfire.glb",
+        "preview": "implements-review/fire-after.png",
+        "before": "implements-review/fire-before.png",
+        "triangles": 1232,
+        "bytes": 64012,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Washroom",
@@ -634,7 +649,7 @@
       "stage": 6,
       "reveal": "PopIn",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: lower-cost handles/blades, sharpen readable silhouettes; keep placements.",
       "materials": [
         "Bonfire_Well_Material"
@@ -670,7 +685,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-29-Shovel4.png"
+      "baseline_preview": "audit/previews/object-29-Shovel4.png",
+      "candidate": {
+        "master": "implements-review/Shovel4.blend",
+        "glb": "implements-review/Shovel4.glb",
+        "preview": "implements-review/spades-after.png",
+        "before": "implements-review/spades-before.png",
+        "triangles": 900,
+        "bytes": 58144,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Cut_Tree",
@@ -737,7 +767,7 @@
       "stage": 8,
       "reveal": "DropDown",
       "batch": 4,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P2: simplify hidden/circular geometry, improve masonry and winding hardware.",
       "materials": [
         "Bonfire_Well_Material"
@@ -773,7 +803,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-22-Well.png"
+      "baseline_preview": "audit/previews/object-22-Well.png",
+      "candidate": {
+        "master": "implements-review/Well.blend",
+        "glb": "implements-review/Well.glb",
+        "preview": "implements-review/well-after.png",
+        "before": "implements-review/well-before.png",
+        "triangles": 2048,
+        "bytes": 67896,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Plant_Sand",
@@ -840,7 +885,7 @@
       "stage": 10,
       "reveal": "PopIn",
       "batch": 4,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P2: seams, spout/rose detail, handle thickness and worn metal. Keep runtime name.",
       "materials": [
         "Bonfire_Well_Material"
@@ -876,7 +921,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-23-Water_Shower.png"
+      "baseline_preview": "audit/previews/object-23-Water_Shower.png",
+      "candidate": {
+        "master": "implements-review/Water_Shower.blend",
+        "glb": "implements-review/Water_Shower.glb",
+        "preview": "implements-review/water-after.png",
+        "before": "implements-review/water-before.png",
+        "triangles": 1444,
+        "bytes": 64208,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Wood",
@@ -884,7 +944,7 @@
       "stage": 11,
       "reveal": "PopIn",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P1: resolve narrative with intended lumber or model split firewood after approval.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -920,7 +980,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-17-Wood.png"
+      "baseline_preview": "audit/previews/object-17-Wood.png",
+      "candidate": {
+        "master": "implements-review/Wood.blend",
+        "glb": "implements-review/Wood.glb",
+        "preview": "implements-review/wood-after.png",
+        "before": "implements-review/wood-before.png",
+        "triangles": 108,
+        "bytes": 47264,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Hen_House",
@@ -989,7 +1064,7 @@
       "stage": 13,
       "reveal": "PopIn",
       "batch": 6,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P2: choose documented oil-lantern reference; glass/chimney/burner hierarchy.",
       "materials": [
         "Tent_Hen_House_Material"
@@ -1025,7 +1100,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-07-Lamp.png"
+      "baseline_preview": "audit/previews/object-07-Lamp.png",
+      "candidate": {
+        "master": "implements-review/Lamp.blend",
+        "glb": "implements-review/Lamp.glb",
+        "preview": "implements-review/lamp-after.png",
+        "before": "implements-review/lamp-before.png",
+        "triangles": 848,
+        "bytes": 58568,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Plants",
@@ -1283,7 +1373,7 @@
       "stage": 16,
       "reveal": "PopIn",
       "batch": 4,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P3: handle attachment, worn rim, subtle material variation.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -1319,7 +1409,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-10-Water_Basket.png"
+      "baseline_preview": "audit/previews/object-10-Water_Basket.png",
+      "candidate": {
+        "master": "implements-review/Water_Basket.blend",
+        "glb": "implements-review/Water_Basket.glb",
+        "preview": "implements-review/well-after.png",
+        "before": "implements-review/well-before.png",
+        "triangles": 808,
+        "bytes": 56108,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Hen",
@@ -1371,7 +1476,7 @@
       "stage": 18,
       "reveal": "PopIn",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P2: readable period wheel and axle, wood wear; avoid modern pneumatic tire appearance.",
       "materials": [
         "Bonfire_Well_Material"
@@ -1407,7 +1512,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-20-Trolley.png"
+      "baseline_preview": "audit/previews/object-20-Trolley.png",
+      "candidate": {
+        "master": "implements-review/Trolley.blend",
+        "glb": "implements-review/Trolley.glb",
+        "preview": "implements-review/garden-after.png",
+        "before": "implements-review/garden-before.png",
+        "triangles": 1880,
+        "bytes": 67816,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Big_Fan",
@@ -1503,7 +1623,7 @@
       "stage": 21,
       "reveal": "PopIn",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P2: prioritize harness, wheel/hub construction and canvas; split authoring groups.",
       "materials": [
         "Horse_Material"
@@ -1539,7 +1659,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-25-Horse.png"
+      "baseline_preview": "audit/previews/object-25-Horse.png",
+      "candidate": {
+        "master": "implements-review/Horse.blend",
+        "glb": "implements-review/Horse.glb",
+        "preview": "implements-review/wagon-after.png",
+        "before": "implements-review/wagon-before.png",
+        "triangles": 14316,
+        "bytes": 265688,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "House_Part",
@@ -1730,7 +1865,7 @@
       "stage": 24,
       "reveal": "PopIn",
       "batch": 6,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Refine P3: drape, rope sag, pegs and period garment silhouettes.",
       "materials": [
         "Tree_Fence_Sand_Material"
@@ -1766,7 +1901,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-31-Pant_Shirt_Hang.png"
+      "baseline_preview": "audit/previews/object-31-Pant_Shirt_Hang.png",
+      "candidate": {
+        "master": "implements-review/Pant_Shirt_Hang.blend",
+        "glb": "implements-review/Pant_Shirt_Hang.glb",
+        "preview": "implements-review/laundry-after.png",
+        "before": "implements-review/laundry-before.png",
+        "triangles": 792,
+        "bytes": 57256,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     },
     {
       "id": "Farm_House",
@@ -1824,7 +1974,7 @@
       "stage": 26,
       "reveal": "PopIn",
       "batch": 5,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: simplify shafts/tines and inspect head attachment; retain stage identifier.",
       "materials": [
         "Tent_Hen_House_Material"
@@ -1860,7 +2010,22 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-01-Pitch_Fork.png"
+      "baseline_preview": "audit/previews/object-01-Pitch_Fork.png",
+      "candidate": {
+        "master": "implements-review/Pitch_Fork.blend",
+        "glb": "implements-review/Pitch_Fork.glb",
+        "preview": "implements-review/barn-after.png",
+        "before": "implements-review/barn-before.png",
+        "triangles": 536,
+        "bytes": 53732,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     }
   ],
   "proposals": [
@@ -2143,6 +2308,171 @@
         "runtimeMaterial": "Landscape_Woodland",
         "positionBits": 18
       }
+    },
+    {
+      "id": "Barrels",
+      "name": "Barrels",
+      "status": "approved and integrated",
+      "stage": 8,
+      "reveal": "DropDown",
+      "bounds_min": [
+        8.955330848693848,
+        -3.4646687507629395,
+        0.11299999803304672
+      ],
+      "bounds_max": [
+        13.806768417358398,
+        16.435707092285156,
+        1.4364999532699585
+      ],
+      "dimensions_world": [
+        4.851437568664551,
+        19.900375843048096,
+        1.3234999552369118
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Supplies"
+      ],
+      "candidate": {
+        "master": "implements-review/Barrels.blend",
+        "glb": "implements-review/Barrels.glb",
+        "preview": "implements-review/supplies-after.png",
+        "before": "implements-review/supplies-before.png",
+        "triangles": 2916,
+        "bytes": 67372,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
+    },
+    {
+      "id": "Crates",
+      "name": "Crates",
+      "status": "approved and integrated",
+      "stage": 11,
+      "reveal": "PopIn",
+      "bounds_min": [
+        11.612998962402344,
+        8.07599925994873,
+        0.11399999260902405
+      ],
+      "bounds_max": [
+        13.927000045776367,
+        9.204000473022461,
+        1.7339999675750732
+      ],
+      "dimensions_world": [
+        2.3140010833740234,
+        1.1280012130737305,
+        1.6199999749660492
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Supplies"
+      ],
+      "candidate": {
+        "master": "implements-review/Crates.blend",
+        "glb": "implements-review/Crates.glb",
+        "preview": "implements-review/barn-after.png",
+        "before": "implements-review/barn-before.png",
+        "triangles": 1836,
+        "bytes": 61496,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
+    },
+    {
+      "id": "Troughs",
+      "name": "Troughs",
+      "status": "approved and integrated",
+      "stage": 21,
+      "reveal": "PopIn",
+      "bounds_min": [
+        -8.489999771118164,
+        -18.06999969482422,
+        0.1119999960064888
+      ],
+      "bounds_max": [
+        16.809999465942383,
+        4.639999866485596,
+        0.8960000276565552
+      ],
+      "dimensions_world": [
+        25.299999237060547,
+        22.709999561309814,
+        0.7840000316500664
+      ],
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "materials": [
+        "Homestead_Supplies"
+      ],
+      "candidate": {
+        "master": "implements-review/Troughs.blend",
+        "glb": "implements-review/Troughs.glb",
+        "preview": "implements-review/trough-after.png",
+        "before": "implements-review/trough-before.png",
+        "triangles": 1032,
+        "bytes": 53892,
+        "texture": [
+          512,
+          768
+        ],
+        "atlas": "implements-review/Supplies.png",
+        "runtimeMaterial": "Homestead_Supplies",
+        "positionBits": 18
+      }
     }
   ],
   "buildingsReview": {
@@ -2185,5 +2515,22 @@
     "primitives": 10,
     "validation": "Packed masters reopened, Draco round trips and browser component verified. Mobile frame time unmeasured.",
     "integration": "Integrated in homestead-live.glb. Seven meshes share Landscape_Woodland. Shrubs appear at stage 1. Prairie, Loam and Hills retain separate materials."
+  },
+  "implementsReview": {
+    "generator": "scripts/implements.py",
+    "renderer": "scripts/implements_review.py",
+    "review": "implements-review/README.md",
+    "comparison": "implements-review/comparison.png",
+    "source": "../public/homestead-live.glb",
+    "sourceSha256": "aacb38ae5614c943c8a93a5cc5714c9ead8dc82f3ff8a6ff9e91f1b8edec2a01",
+    "opening": "implements-review/opening-after.png",
+    "settled": "implements-review/settled-after.png",
+    "baselineTriangles": 25421,
+    "triangles": 30696,
+    "standaloneBytes": 1043452,
+    "uniqueRgba8BytesBeforeMipmaps": 1572864,
+    "primitives": 14,
+    "validation": "Packed masters, Blender round trips and isolated browser component verified. Mobile frame time unmeasured.",
+    "integration": "Integrated in homestead-live.glb with Homestead_Supplies shared by 14 meshes. Barrels join the well at 8, crates join lumber at 11 and troughs join the wagon at 21."
   }
 }

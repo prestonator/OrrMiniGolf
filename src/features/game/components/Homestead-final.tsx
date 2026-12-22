@@ -45,6 +45,9 @@ type GLTFResult = GLTF & {
     Sand_Stone: THREE.Mesh;
     Tree: THREE.Mesh;
     Shrubs: THREE.Mesh;
+    Barrels: THREE.Mesh;
+    Crates: THREE.Mesh;
+    Troughs: THREE.Mesh;
     Tree6: THREE.Mesh;
     Washroom: THREE.Mesh;
     Water_Basket: THREE.Mesh;
@@ -59,7 +62,7 @@ type GLTFResult = GLTF & {
     Homestead_Timber: THREE.MeshStandardMaterial;
     Yard_Earth: THREE.MeshStandardMaterial;
     Landscape_Prairie: THREE.MeshStandardMaterial;
-    Horse_Material: THREE.MeshStandardMaterial;
+    Homestead_Supplies: THREE.MeshStandardMaterial;
     Plants_Grass_Fan_Material: THREE.MeshStandardMaterial;
     Garden_Crops: THREE.MeshStandardMaterial;
     Tent_Hen_House_Material: THREE.MeshStandardMaterial;
@@ -193,7 +196,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Bonfire.geometry}
-            material={materials.Bonfire_Well_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -213,7 +216,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Shovel4.geometry}
-            material={materials.Bonfire_Well_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -227,13 +230,19 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           />
         </DropDownGroup>
 
-        {/* Stage 8: Securing Water */}
+        {/* Stage 8: Well and barrels */}
         <DropDownGroup stage={8} currentStage={currentStage}>
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.Well.geometry}
-            material={materials.Bonfire_Well_Material}
+            material={materials.Homestead_Supplies}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Barrels.geometry}
+            material={materials.Homestead_Supplies}
           />
         </DropDownGroup>
 
@@ -252,17 +261,23 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Water_Shower.geometry}
-            material={materials.Bonfire_Well_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
-        {/* Stage 11: Chopped Fuel/Materials */}
+        {/* Stage 11: Lumber and crates */}
         <PopInGroup stage={11} currentStage={currentStage}>
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.Wood.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Homestead_Supplies}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Crates.geometry}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -282,7 +297,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Lamp.geometry}
-            material={materials.Tent_Hen_House_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -318,7 +333,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Water_Basket.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -338,7 +353,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Trolley.geometry}
-            material={materials.Bonfire_Well_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -374,7 +389,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           />
         </DropDownGroup>
 
-        {/* Stage 21: Horse & Wagon */}
+        {/* Stage 21: Horse, wagon, hitching posts and troughs */}
         <PopInGroup stage={21} currentStage={currentStage}>
           <mesh
             castShadow
@@ -386,7 +401,13 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Horse.geometry}
-            material={materials.Horse_Material}
+            material={materials.Homestead_Supplies}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Troughs.geometry}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -422,7 +443,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Pant_Shirt_Hang.geometry}
-            material={materials.Tree_Fence_Sand_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
 
@@ -442,7 +463,7 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             castShadow
             receiveShadow
             geometry={nodes.Pitch_Fork.geometry}
-            material={materials.Tent_Hen_House_Material}
+            material={materials.Homestead_Supplies}
           />
         </PopInGroup>
       </group>

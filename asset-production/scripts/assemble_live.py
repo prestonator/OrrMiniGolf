@@ -58,6 +58,15 @@ def assemble():
         sources[name] = doc, views, node
         finishes[name] = "Landscape_" + Path(item["texture"]).stem
 
+    supplies = ART / "implements-review"
+    for item in json.loads((supplies / "metrics.json").read_text()):
+        name = item["id"]
+        doc, views = read(supplies / f"{name}.glb")
+        node, = doc["nodes"]
+        assert node["name"] == name and (name in sources or name in {"Barrels", "Crates", "Troughs"})
+        sources[name] = doc, views, node
+        finishes[name] = "Homestead_Supplies"
+
     live = {key: base[key] for key in ("asset", "extensionsUsed", "extensionsRequired")}
     live.update(nodes=[], meshes=[], materials=[], images=[], textures=[],
                 samplers=[], accessors=[], bufferViews=[], scene=0,

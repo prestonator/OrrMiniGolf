@@ -1,0 +1,296 @@
+[
+  {
+    "id": "Horse",
+    "stage": 21,
+    "triangles": 14316,
+    "bytes": 265688,
+    "parts": 336,
+    "bounds_min": [
+      -12.01247787475586,
+      -17.743913650512695,
+      0.1132652536034584
+    ],
+    "bounds_max": [
+      -9.497835159301758,
+      -9.738202095031738,
+      4.075319290161133
+    ],
+    "materials": [
+      "Horse_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Trolley",
+    "stage": 18,
+    "triangles": 1880,
+    "bytes": 67816,
+    "parts": 80,
+    "bounds_min": [
+      2.236766815185547,
+      -18.405357360839844,
+      0.11259397119283676
+    ],
+    "bounds_max": [
+      14.922138214111328,
+      -11.88729190826416,
+      0.979038655757904
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Shovel4",
+    "stage": 6,
+    "triangles": 900,
+    "bytes": 58144,
+    "parts": 57,
+    "bounds_min": [
+      -2.3749704360961914,
+      -25.893798828125,
+      0.33843719959259033
+    ],
+    "bounds_max": [
+      -0.18027465045452118,
+      -15.558730125427246,
+      1.8385801315307617
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Pitch_Fork",
+    "stage": 26,
+    "triangles": 536,
+    "bytes": 53732,
+    "parts": 24,
+    "bounds_min": [
+      9.073003768920898,
+      7.622350692749023,
+      0.06419090181589127
+    ],
+    "bounds_max": [
+      11.263679504394531,
+      9.517229080200195,
+      2.8082711696624756
+    ],
+    "materials": [
+      "Tent_Hen_House_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Water_Shower",
+    "stage": 10,
+    "triangles": 1444,
+    "bytes": 64208,
+    "parts": 40,
+    "bounds_min": [
+      13.555225372314453,
+      -12.691559791564941,
+      0.11308756470680237
+    ],
+    "bounds_max": [
+      14.173463821411133,
+      -11.42785358428955,
+      1.0647821426391602
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Water_Basket",
+    "stage": 16,
+    "triangles": 808,
+    "bytes": 56108,
+    "parts": 32,
+    "bounds_min": [
+      7.70512580871582,
+      -27.150123596191406,
+      0.1100187599658966
+    ],
+    "bounds_max": [
+      8.25866413116455,
+      -26.57655906677246,
+      0.630158543586731
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Lamp",
+    "stage": 13,
+    "triangles": 848,
+    "bytes": 58568,
+    "parts": 28,
+    "bounds_min": [
+      -6.7729172706604,
+      -5.883713245391846,
+      0.11091822385787964
+    ],
+    "bounds_max": [
+      -6.407484531402588,
+      -5.518280506134033,
+      0.7126151919364929
+    ],
+    "materials": [
+      "Tent_Hen_House_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Wood",
+    "stage": 11,
+    "triangles": 108,
+    "bytes": 47264,
+    "parts": 9,
+    "bounds_min": [
+      9.359097480773926,
+      -6.423011302947998,
+      0.11321160942316055
+    ],
+    "bounds_max": [
+      10.659476280212402,
+      -3.8144519329071045,
+      0.6198617815971375
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Pant_Shirt_Hang",
+    "stage": 24,
+    "triangles": 792,
+    "bytes": 57256,
+    "parts": 27,
+    "bounds_min": [
+      18.203428268432617,
+      -14.925121307373047,
+      0.11315440386533737
+    ],
+    "bounds_max": [
+      18.340715408325195,
+      -10.506246566772461,
+      2.111264944076538
+    ],
+    "materials": [
+      "Tree_Fence_Sand_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Well",
+    "stage": 8,
+    "triangles": 2048,
+    "bytes": 67896,
+    "parts": 79,
+    "bounds_min": [
+      4.971214294433594,
+      -27.273117065429688,
+      0.11326205730438232
+    ],
+    "bounds_max": [
+      7.307913303375244,
+      -24.92774772644043,
+      2.6054270267486572
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Bonfire",
+    "stage": 4,
+    "triangles": 1232,
+    "bytes": 64012,
+    "parts": 28,
+    "bounds_min": [
+      -4.4350666999816895,
+      -9.541533470153809,
+      0.023278873413801193
+    ],
+    "bounds_max": [
+      -2.0992283821105957,
+      -7.196533679962158,
+      1.458219289779663
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Barrels",
+    "stage": 8,
+    "triangles": 2916,
+    "bytes": 67372,
+    "parts": 87,
+    "bounds_min": [
+      8.955330848693848,
+      -3.4646687507629395,
+      0.11299999803304672
+    ],
+    "bounds_max": [
+      13.806768417358398,
+      16.435707092285156,
+      1.4364999532699585
+    ],
+    "materials": [
+      "Homestead_Supplies"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Crates",
+    "stage": 11,
+    "triangles": 1836,
+    "bytes": 61496,
+    "parts": 129,
+    "bounds_min": [
+      11.612998962402344,
+      8.07599925994873,
+      0.11399999260902405
+    ],
+    "bounds_max": [
+      13.927000045776367,
+      9.204000473022461,
+      1.7339999675750732
+    ],
+    "materials": [
+      "Homestead_Supplies"
+    ],
+    "zeroArea": 0
+  },
+  {
+    "id": "Troughs",
+    "stage": 21,
+    "triangles": 1032,
+    "bytes": 53892,
+    "parts": 70,
+    "bounds_min": [
+      -8.489999771118164,
+      -18.06999969482422,
+      0.1119999960064888
+    ],
+    "bounds_max": [
+      16.809999465942383,
+      4.639999866485596,
+      0.8960000276565552
+    ],
+    "materials": [
+      "Homestead_Supplies"
+    ],
+    "zeroArea": 0
+  }
+]
