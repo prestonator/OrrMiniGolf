@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Horse",
+    "stage": 21,
+    "bounds_min": [
+      -12.01247787475586,
+      -17.743913650512695,
+      0.1132652536034584
+    ],
+    "bounds_max": [
+      -9.497835159301758,
+      -9.738202095031738,
+      4.075319290161133
+    ],
+    "materials": [
+      "Homestead_Supplies"
+    ],
+    "triangles": 13196,
+    "bytes": 193744,
+    "zeroArea": 0,
+    "parts": 387,
+    "keyedParts": 6,
+    "idleBytes": 211396,
+    "idleClip": "Scene",
+    "idleMeshes": 7
+  },
+  {
+    "id": "Hen",
+    "stage": 17,
+    "bounds_min": [
+      17.488332748413086,
+      15.537453651428223,
+      0.1133139356970787
+    ],
+    "bounds_max": [
+      18.212751388549805,
+      19.0198917388916,
+      0.8045737743377686
+    ],
+    "materials": [
+      "Bonfire_Well_Material"
+    ],
+    "triangles": 3068,
+    "bytes": 46256,
+    "zeroArea": 0,
+    "parts": 86,
+    "keyedParts": 22,
+    "idleBytes": 53208,
+    "idleClip": "Scene",
+    "idleMeshes": 3
+  },
+  {
+    "id": "Cattle",
+    "stage": 20,
+    "bounds_min": [
+      12.357878684997559,
+      5.132774353027344,
+      0.1133200004696846
+    ],
+    "bounds_max": [
+      17.55259132385254,
+      7.937190532684326,
+      1.9603908061981201
+    ],
+    "materials": [
+      "Livestock"
+    ],
+    "triangles": 4348,
+    "bytes": 54824,
+    "zeroArea": 0,
+    "parts": 69,
+    "keyedParts": 30,
+    "idleBytes": 65756,
+    "idleClip": "Scene",
+    "idleMeshes": 5
+  },
+  {
+    "id": "Pigs",
+    "stage": 15,
+    "bounds_min": [
+      -14.353485107421875,
+      4.649379253387451,
+      0.1133200004696846
+    ],
+    "bounds_max": [
+      -10.617377281188965,
+      8.044198036193848,
+      1.1003199815750122
+    ],
+    "materials": [
+      "Livestock"
+    ],
+    "triangles": 4542,
+    "bytes": 52268,
+    "zeroArea": 0,
+    "parts": 82,
+    "keyedParts": 39,
+    "idleBytes": 70332,
+    "idleClip": "Scene",
+    "idleMeshes": 7
+  }
+]

@@ -67,10 +67,26 @@ def assemble():
         sources[name] = doc, views, node
         finishes[name] = "Homestead_Supplies"
 
+    # The animated exports already use scene units. Keep their pivots under
+    # identity roots so each reveal and mixer can operate independently.
+    del sources["Horse"], sources["Hen"]
+    groups = []
+    for animal in ("Pigs", "Hen", "Cattle", "Horse"):
+        doc, views = read(ART / "livestock-review" / f"{animal}-idle.glb")
+        indices = []
+        assert doc["scenes"][0]["nodes"] == list(range(len(doc["nodes"])))
+        for i, node in enumerate(doc["nodes"]):
+            assert "children" not in node and "mesh" in node
+            name = f"{animal}_{i}"
+            indices.append(len(sources))
+            sources[name] = doc, views, dict(node, name=name)
+            finishes[name] = "Livestock_Team" if animal == "Horse" else "Livestock"
+        groups.append((animal, doc, views, indices))
+
     live = {key: base[key] for key in ("asset", "extensionsUsed", "extensionsRequired")}
     live.update(nodes=[], meshes=[], materials=[], images=[], textures=[],
                 samplers=[], accessors=[], bufferViews=[], scene=0,
-                scenes=[{"nodes": list(range(len(sources)))}])
+                animations=[], scenes=[{"nodes": list(range(groups[0][3][0]))}])
     binary = bytearray()
     materials = {}
 
@@ -120,6 +136,27 @@ def assemble():
         primitive["material"] = materials[key]
         live["nodes"].append(dict(node, mesh=len(live["meshes"])))
         live["meshes"].append(dict(name=name, primitives=[primitive]))
+
+    for animal, doc, views, indices in groups:
+        live["scenes"][0]["nodes"].append(len(live["nodes"]))
+        live["nodes"].append(dict(name=animal, children=indices))
+        clip, = doc["animations"]
+        clip["name"] = animal + "_Idle"
+        for channel in clip["channels"]:
+            target = channel["target"]
+            target["node"] = indices[target["node"]]
+        remap = {}
+        for sampler in clip["samplers"]:
+            for field in ("input", "output"):
+                old = sampler[field]
+                if old not in remap:
+                    acc = doc["accessors"][old]
+                    view = acc["bufferView"]
+                    assert "byteStride" not in doc["bufferViews"][view]
+                    remap[old] = len(live["accessors"])
+                    live["accessors"].append(dict(acc, bufferView=store(views[view])))
+                sampler[field] = remap[old]
+        live["animations"].append(clip)
 
     live["buffers"] = [{"byteLength": len(binary)}]
     payload = chunk(b"JSON", json.dumps(live, separators=(",", ":")).encode(), b" ")

@@ -1,4 +1,5 @@
-import type * as THREE from "three";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
 import React from "react";
 import { useGLTF } from "@react-three/drei";
 import { HOMESTEAD_URL } from "../modelUrl";
@@ -12,7 +13,9 @@ type GLTFResult = GLTF & {
     tree: THREE.Mesh;
     green: THREE.Mesh;
     Bonfire: THREE.Mesh;
-    Hen: THREE.Mesh;
+    Hen: THREE.Group;
+    Cattle: THREE.Group;
+    Pigs: THREE.Group;
     Shovel4: THREE.Mesh;
     Trolley: THREE.Mesh;
     Water_Shower: THREE.Mesh;
@@ -23,7 +26,7 @@ type GLTFResult = GLTF & {
     House_Part: THREE.Mesh;
     Plant_Sand: THREE.Mesh;
     Road: THREE.Mesh;
-    Horse: THREE.Mesh;
+    Horse: THREE.Group;
     House: THREE.Mesh;
     Big_Fan: THREE.Mesh;
     Grass: THREE.Mesh;
@@ -105,12 +108,36 @@ function DropDownGroup({ stage, currentStage, children }: StageGroupProps) {
   );
 }
 
+const livestock = { Pigs: 15, Hen: 17, Cattle: 20, Horse: 21 } as const;
+
+function IdleAnimal({ root, clip }: { root: THREE.Group; clip: THREE.AnimationClip | null }) {
+  // Keep transforms independent of the shared useGLTF cache and other canvases.
+  const animal = React.useMemo(() => {
+    const copy = root.clone();
+    copy.traverse((part) => {
+      part.castShadow = part.receiveShadow = true;
+    });
+    return copy;
+  }, [root]);
+  const mixer = React.useMemo(() => new THREE.AnimationMixer(animal), [animal]);
+  React.useEffect(() => {
+    if (!clip) return;
+    const action = mixer.clipAction(clip).play();
+    return () => {
+      action.stop();
+      mixer.uncacheRoot(animal);
+    };
+  }, [animal, clip, mixer]);
+  useFrame((_, delta) => mixer.update(delta));
+  return <primitive object={animal} />;
+}
+
 type ModelProps = React.JSX.IntrinsicElements["group"] & {
   currentStage?: number;
 };
 
 export function Model({ currentStage = 1, ...props }: ModelProps) {
-  const { nodes, materials } = useGLTF(HOMESTEAD_URL) as unknown as GLTFResult;
+  const { nodes, materials, animations } = useGLTF(HOMESTEAD_URL) as unknown as GLTFResult;
   const crops =
     currentStage >= 22
       ? nodes.Plants_Mature
@@ -120,6 +147,16 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
 
   return (
     <group {...props} dispose={null}>
+      {(Object.keys(livestock) as (keyof typeof livestock)[]).map((name) => {
+        const stage = livestock[name];
+        if (currentStage < stage) return null;
+        const clip = THREE.AnimationClip.findByName(animations, name + "_Idle");
+        return (
+          <PopInGroup key={name} stage={stage} currentStage={currentStage}>
+            <IdleAnimal root={nodes[name]} clip={clip} />
+          </PopInGroup>
+        );
+      })}
       <group rotation={[Math.PI / 2, 0, 0]} scale={0.01}>
         {/* Stage 1: Base Land & Trees */}
         <group>
@@ -337,16 +374,6 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
           />
         </PopInGroup>
 
-        {/* Stage 17: Chickens Arrive */}
-        <PopInGroup stage={17} currentStage={currentStage}>
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Hen.geometry}
-            material={materials.Bonfire_Well_Material}
-          />
-        </PopInGroup>
-
         {/* Stage 18: Wheelbarrows */}
         <PopInGroup stage={18} currentStage={currentStage}>
           <mesh
@@ -396,12 +423,6 @@ export function Model({ currentStage = 1, ...props }: ModelProps) {
             receiveShadow
             geometry={nodes.Hitching_Posts.geometry}
             material={materials.Homestead_Timber}
-          />
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Horse.geometry}
-            material={materials.Homestead_Supplies}
           />
           <mesh
             castShadow

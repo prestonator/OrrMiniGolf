@@ -7,7 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-asset-production/
+asset-production/*
 
 node_modules
 dist

@@ -1432,7 +1432,7 @@
       "stage": 17,
       "reveal": "PopIn",
       "batch": 2,
-      "status": "planned revision",
+      "status": "approved and integrated",
       "scope": "Partial rebuild P1: retain silhouette with simpler body/feet geometry and shared mesh variants.",
       "materials": [
         "Bonfire_Well_Material"
@@ -1468,7 +1468,29 @@
         0,
         0
       ],
-      "baseline_preview": "audit/previews/object-04-Hen.png"
+      "baseline_preview": "audit/previews/object-04-Hen.png",
+      "livestockCandidate": {
+        "status": "approved and integrated",
+        "master": "livestock-review/Hen.blend",
+        "glb": "livestock-review/Hen.glb",
+        "idle": "livestock-review/Hen-idle.glb",
+        "motion": "livestock-review/Hen-motion.png",
+        "preview": "livestock-review/hens-after.png",
+        "before": "livestock-review/hens-before.png",
+        "triangles": 3068,
+        "bytes": 46256,
+        "idleBytes": 53208,
+        "idleMeshes": 3,
+        "texture": [
+          512,
+          256
+        ],
+        "atlas": "livestock-review/Stock.png",
+        "runtimeMaterial": "Livestock",
+        "positionBits": 18,
+        "liveClip": "Hen_Idle",
+        "liveSource": "livestock-review/Hen-idle.glb"
+      }
     },
     {
       "id": "Trolley",
@@ -1674,6 +1696,28 @@
         "atlas": "implements-review/Supplies.png",
         "runtimeMaterial": "Homestead_Supplies",
         "positionBits": 18
+      },
+      "livestockCandidate": {
+        "status": "approved and integrated",
+        "master": "livestock-review/Horse.blend",
+        "glb": "livestock-review/Horse.glb",
+        "idle": "livestock-review/Horse-idle.glb",
+        "motion": "livestock-review/Horse-motion.png",
+        "preview": "livestock-review/team-after.png",
+        "before": "livestock-review/team-before.png",
+        "triangles": 13196,
+        "bytes": 193744,
+        "idleBytes": 211396,
+        "idleMeshes": 7,
+        "texture": [
+          512,
+          1024
+        ],
+        "atlas": "livestock-review/Team.png",
+        "runtimeMaterial": "Livestock_Team",
+        "positionBits": 18,
+        "liveClip": "Horse_Idle",
+        "liveSource": "livestock-review/Horse-idle.glb"
       }
     },
     {
@@ -2473,6 +2517,130 @@
         "runtimeMaterial": "Homestead_Supplies",
         "positionBits": 18
       }
+    },
+    {
+      "id": "Cattle",
+      "name": "Cattle",
+      "stage": 20,
+      "reveal": "PopIn",
+      "status": "approved and integrated",
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "bounds_min": [
+        12.357878684997559,
+        5.132774353027344,
+        0.1133200004696846
+      ],
+      "bounds_max": [
+        17.55259132385254,
+        7.937190532684326,
+        1.9603908061981201
+      ],
+      "dimensions_world": [
+        5.1947126388549805,
+        2.8044161796569824,
+        1.8470708057284355
+      ],
+      "materials": [
+        "Livestock"
+      ],
+      "candidate": {
+        "status": "approved and integrated",
+        "master": "livestock-review/Cattle.blend",
+        "glb": "livestock-review/Cattle.glb",
+        "idle": "livestock-review/Cattle-idle.glb",
+        "motion": "livestock-review/Cattle-motion.png",
+        "preview": "livestock-review/cattle-after.png",
+        "before": "livestock-review/cattle-before.png",
+        "triangles": 4348,
+        "bytes": 54824,
+        "idleBytes": 65756,
+        "idleMeshes": 5,
+        "texture": [
+          512,
+          256
+        ],
+        "atlas": "livestock-review/Stock.png",
+        "runtimeMaterial": "Livestock",
+        "positionBits": 18,
+        "liveClip": "Cattle_Idle",
+        "liveSource": "livestock-review/Cattle-idle.glb"
+      }
+    },
+    {
+      "id": "Pigs",
+      "name": "Pigs",
+      "stage": 15,
+      "reveal": "PopIn",
+      "status": "approved and integrated",
+      "origin_world": [
+        0.000034332275390625,
+        -0.0000782012939453125,
+        -0.000002384185791015625
+      ],
+      "scale_world": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "rotation_world_degrees": [
+        90.0000161648565,
+        0,
+        0
+      ],
+      "bounds_min": [
+        -14.353485107421875,
+        4.649379253387451,
+        0.1133200004696846
+      ],
+      "bounds_max": [
+        -10.617377281188965,
+        8.044198036193848,
+        1.1003199815750122
+      ],
+      "dimensions_world": [
+        3.73610782623291,
+        3.3948187828063965,
+        0.9869999811053276
+      ],
+      "materials": [
+        "Livestock"
+      ],
+      "candidate": {
+        "status": "approved and integrated",
+        "master": "livestock-review/Pigs.blend",
+        "glb": "livestock-review/Pigs.glb",
+        "idle": "livestock-review/Pigs-idle.glb",
+        "motion": "livestock-review/Pigs-motion.png",
+        "preview": "livestock-review/pigs-after.png",
+        "before": "livestock-review/pigs-before.png",
+        "triangles": 4542,
+        "bytes": 52268,
+        "idleBytes": 70332,
+        "idleMeshes": 7,
+        "texture": [
+          512,
+          256
+        ],
+        "atlas": "livestock-review/Stock.png",
+        "runtimeMaterial": "Livestock",
+        "positionBits": 18,
+        "liveClip": "Pigs_Idle",
+        "liveSource": "livestock-review/Pigs-idle.glb"
+      }
     }
   ],
   "buildingsReview": {
@@ -2532,5 +2700,40 @@
     "primitives": 14,
     "validation": "Packed masters, Blender round trips and isolated browser component verified. Mobile frame time unmeasured.",
     "integration": "Integrated in homestead-live.glb with Homestead_Supplies shared by 14 meshes. Barrels join the well at 8, crates join lumber at 11 and troughs join the wagon at 21."
+  },
+  "livestockReview": {
+    "status": "approved and integrated",
+    "source": "pre-livestock public/homestead-live.glb",
+    "sourceSha256": "30211ACF5149DA6B55F36882E22A1044EC6EB9AFB1CDA1689903BA30ECC045AE",
+    "guide": "livestock-review/README.md",
+    "metrics": "livestock-review/metrics.json",
+    "contact": "livestock-review/contact.png",
+    "scripts": [
+      "scripts/livestock.py",
+      "scripts/livestock_idle.py",
+      "scripts/livestock_review.py",
+      "scripts/livestock_check.py"
+    ],
+    "staticTriangles": 25154,
+    "staticBytes": 347092,
+    "idleBytes": 400692,
+    "idleSeconds": 4,
+    "staticPrimitives": 4,
+    "idleMeshes": 22,
+    "live": "public/homestead-live.glb",
+    "liveSha256": "fcdc8da2c979b72d119e0e49f6e2ec1370e6405c4d13c5d4b14ee4ff428a0709",
+    "liveBytes": 2403620,
+    "liveTriangles": 130543,
+    "liveClips": 4,
+    "verifiedStages": [
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      26
+    ]
   }
 }
